@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="数据结构可视化主页：汇集基础结构、递归、索引、排序、堆、图、动态规划与几何算法的学习入口。">
+  <meta name="theme-color" content="#213183">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") || "light dark";
+    } catch { }
+  </script>
+  <link rel="icon" type="image/png" href="./assets/images/Logo.png">
+  <title>数据结构算法可视化</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./script.js"></script>
+</head>
+
+<body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M7 7h10v10" />
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14m-6-6 6 6-6 6" />
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24">
+      <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" />
+    </symbol>
+    <symbol id="i-recursion" viewBox="0 0 24 24">
+      <path d="M20 7h-9a4 4 0 0 0-4 4v1m0 0-3-3m3 3 3-3M4 17h9a4 4 0 0 0 4-4v-1m0 0 3 3m-3-3-3 3" />
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m16 16 5 5M7 10.5h7M10.5 7v7" />
+    </symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24">
+      <path d="M4 6h10M4 12h7M4 18h4M17 5v14m0 0-4-4m4 4 4-4" />
+    </symbol>
+    <symbol id="i-heap" viewBox="0 0 24 24">
+      <circle cx="12" cy="5" r="2.5" />
+      <circle cx="6" cy="18" r="2.5" />
+      <circle cx="18" cy="18" r="2.5" />
+      <path d="m10.5 7-3 8.5m6-8.5 3 8.5M8.5 18h7" />
+    </symbol>
+    <symbol id="i-graph" viewBox="0 0 24 24">
+      <circle cx="5" cy="6" r="2.5" />
+      <circle cx="19" cy="5" r="2.5" />
+      <circle cx="12" cy="19" r="2.5" />
+      <circle cx="12" cy="11" r="2.5" />
+      <path d="m7.3 6.9 2.3 2.2m4.8 0 2.5-2.5M12 13.5v3M6.8 7.8l3.4 9.5M17.7 7l-3.9 9.7" />
+    </symbol>
+    <symbol id="i-dp" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
+      <rect x="14" y="14" width="7" height="7" rx="1" />
+      <path d="M10 6.5h4M6.5 10v4M17.5 10v4M10 17.5h4" />
+    </symbol>
+    <symbol id="i-geometry" viewBox="0 0 24 24">
+      <path d="m12 2 9 5v10l-9 5-9-5V7l9-5Zm0 10 9-5M12 12 3 7m9 5v10M7.5 4.5l9 5v5" />
+    </symbol>
+    <symbol id="i-more" viewBox="0 0 24 24">
+      <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" />
+      <circle cx="12" cy="12" r="3" />
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#catalog-title">跳转到算法目录</a>
+
+  <header class="site-header" data-site-header>
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="数据结构可视化首页">
+        <img src="./assets/images/Jackie.svg" alt="Jackie 签名" width="114" height="51">
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-text">数据结构算法可视化</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle"
+          aria-controls="site-menu">
+          <svg class="icon" aria-hidden="true">
+            <use href="#i-menu"></use>
+          </svg>
+          <span>导航</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#top" aria-current="location">首页</a></li>
+          <li><a href="#catalog">算法目录</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="top" class="hero" aria-labelledby="hero-title" tabindex="-1">
+      <div class="hero-stars" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <h1 id="hero-title">让算法<br><span class="hero-title-accent">清晰可见&nbsp;</span></h1>
+          <p class="hero-description">从栈与队列，到红黑树与图算法。把抽象的结构、复杂的步骤，整理成一张可以逐步探索的知识地图。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#catalog">探索全部算法<svg class="icon" aria-hidden="true">
+                <use href="#i-arrow-right"></use>
+              </svg></a>
+          </div>
+        </div>
+
+        <figure class="hero-visual">
+          <div class="window-bar" aria-hidden="true">
+            <span class="window-dots"><span></span><span></span><span></span></span>
+            <span class="live-badge">LIVE</span>
+          </div>
+          <div class="tree-canvas" aria-hidden="true">
+            <svg class="tree-lines" viewBox="0 0 480 280" preserveAspectRatio="none">
+              <path d="M240 52 130 126M240 52l110 74M130 126l-65 82m65-82 55 82m165-82-55 82m55-82 65 82" />
+            </svg>
+            <span class="tree-node root" style="--x:50%;--y:18%">42</span>
+            <span class="tree-node" style="--x:27%;--y:45%">24</span>
+            <span class="tree-node" style="--x:73%;--y:45%">68</span>
+            <span class="tree-node leaf purple" style="--x:13.5%;--y:75%">12</span>
+            <span class="tree-node leaf sky" style="--x:38.5%;--y:75%">31</span>
+            <span class="tree-node leaf pink" style="--x:61.5%;--y:75%">55</span>
+            <span class="tree-node leaf teal" style="--x:86.5%;--y:75%">81</span>
+          </div>
+          <span class="sticker sticker-purple" aria-hidden="true">O(log n)</span>
+          <span class="sticker sticker-teal" aria-hidden="true">BST</span>
+          <span class="sticker sticker-orange" aria-hidden="true">{ }</span>
+          <figcaption class="visual-caption">
+            <div><span>NOW EXPLORING</span><strong>二叉搜索树</strong></div>
+            <a class="visual-link" href="#bst" aria-label="跳转到二叉搜索树"><svg class="icon" aria-hidden="true">
+                <use href="#i-arrow"></use>
+              </svg></a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="catalog" class="catalog container" aria-labelledby="catalog-title" tabindex="-1">
+      <div class="section-heading">
+        <div>
+          <h2 id="catalog-title" tabindex="-1">算法分类</h2>
+        </div>
+      </div>
+
+      <nav class="category-nav" aria-label="算法分类">
+        <ul>
+          <li><a href="#basic"><span>01</span>基础结构</a></li>
+          <li><a href="#recursion"><span>02</span>递归</a></li>
+          <li><a href="#indexing"><span>03</span>索引与查找</a></li>
+          <li><a href="#sorting"><span>04</span>排序</a></li>
+          <li><a href="#heaps"><span>05</span>堆类结构</a></li>
+          <li><a href="#graphs"><span>06</span>图算法</a></li>
+          <li><a href="#dynamic-programming"><span>07</span>动态规划</a></li>
+          <li><a href="#geometry"><span>08</span>几何算法</a></li>
+          <li><a href="#others"><span>09</span>其他</a></li>
+        </ul>
+      </nav>
+
+      <div class="category-grid">
+        <article id="basic" class="category-card">
+          <header class="category-header">
+            <span class="category-icon tone-sky"><svg class="icon" aria-hidden="true">
+                <use href="#i-layers"></use>
+              </svg></span>
+            <div class="category-heading"><span>CHAPTER 01</span>
+              <h3>基础数据结构</h3>
+            </div>
+            <span class="topic-count">3 个主题</span>
+          </header>
+          <p>从最基本的存取规则开始，理解数据如何被组织与使用。</p>
+          <ul class="algorithm-list" role="list">
+            <li id="stack" class="algorithm-item"><a href="#stack"><span class="algorithm-name">栈</span><span
+                  class="algorithm-meta">数组实现 · 链表实现</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="queue" class="algorithm-item"><a href="#queue"><span class="algorithm-name">队列</span><span
+                  class="algorithm-meta">数组实现 · 链表实现</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="list" class="algorithm-item"><a href="#list"><span class="algorithm-name">列表</span><span
+                  class="algorithm-meta">数组实现 · 链表实现</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+          </ul>
+        </article>
+
+        <article id="recursion" class="category-card">
+          <header class="category-header">
+            <span class="category-icon tone-purple"><svg class="icon" aria-hidden="true">
+                <use href="#i-recursion"></use>
+              </svg></span>
+            <div class="category-heading"><span>CHAPTER 02</span>
+              <h3>递归</h3>
+            </div>
+            <span class="topic-count">3 个主题</span>
+          </header>
+          <p>把大问题拆成小问题，在调用与回溯中看见解题路径。</p>
+          <ul class="algorithm-list" role="list">
+            <li id="factorial" class="algorithm-item"><a href="#factorial"><span class="algorithm-name">阶乘</span><svg
+                  class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="reverse-string" class="algorithm-item"><a href="#reverse-string"><span
+                  class="algorithm-name">反转字符串</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="n-queens" class="algorithm-item"><a href="#n-queens"><span class="algorithm-name">N 皇后问题</span><svg
+                  class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+          </ul>
+        </article>
+
+        <article id="indexing" class="category-card">
+          <header class="category-header">
+            <span class="category-icon tone-teal"><svg class="icon" aria-hidden="true">
+                <use href="#i-search"></use>
+              </svg></span>
+            <div class="category-heading"><span>CHAPTER 03</span>
+              <h3>索引与查找</h3>
+            </div>
+            <span class="topic-count">13 个主题</span>
+          </header>
+          <p>从线性扫描到多路平衡树，比较不同索引结构的选择与权衡。</p>
+          <ul class="algorithm-list" role="list">
+            <li id="search" class="algorithm-item"><a href="#search"><span class="algorithm-name">二分查找与线性查找</span><span
+                  class="algorithm-meta">有序表</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="bst" class="algorithm-item"><a href="#bst"><span class="algorithm-name">二叉搜索树</span><span
+                  class="algorithm-meta">BST</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="avl" class="algorithm-item"><a href="#avl"><span class="algorithm-name">AVL 树</span><span
+                  class="algorithm-meta">平衡二叉搜索树</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="red-black-tree" class="algorithm-item"><a href="#red-black-tree"><span
+                  class="algorithm-name">红黑树</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="splay-tree" class="algorithm-item"><a href="#splay-tree"><span class="algorithm-name">伸展树</span><svg
+                  class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="open-hash" class="algorithm-item"><a href="#open-hash"><span class="algorithm-name">开散列表</span><span
+                  class="algorithm-meta">链地址法</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="closed-hash-open-addressing" class="algorithm-item"><a href="#closed-hash-open-addressing"><span
+                  class="algorithm-name">闭散列表</span><span class="algorithm-meta">开放地址法</span><svg class="icon"
+                  aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="closed-hash-buckets" class="algorithm-item"><a href="#closed-hash-buckets"><span
+                  class="algorithm-name">闭散列表</span><span class="algorithm-meta">分桶</span><svg class="icon"
+                  aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="trie" class="algorithm-item"><a href="#trie"><span class="algorithm-name">Trie</span><span
+                  class="algorithm-meta">前缀树</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="radix-tree" class="algorithm-item"><a href="#radix-tree"><span
+                  class="algorithm-name">基数树</span><span class="algorithm-meta">压缩 Trie</span><svg class="icon"
+                  aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="tst" class="algorithm-item"><a href="#tst"><span class="algorithm-name">三叉搜索树</span><span
+                  class="algorithm-meta">TST</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="b-tree" class="algorithm-item"><a href="#b-tree"><span class="algorithm-name">B 树</span><svg
+                  class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="b-plus-tree" class="algorithm-item"><a href="#b-plus-tree"><span class="algorithm-name">B+
+                  树</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+          </ul>
+        </article>
+
+        <article id="sorting" class="category-card">
+          <header class="category-header">
+            <span class="category-icon tone-orange"><svg class="icon" aria-hidden="true">
+                <use href="#i-sort"></use>
+              </svg></span>
+            <div class="category-heading"><span>CHAPTER 04</span>
+              <h3>排序</h3>
+            </div>
+            <span class="topic-count">10 个主题</span>
+          </header>
+          <p>观察比较、交换与分配的过程，建立直观的复杂度认知。</p>
+          <ul class="algorithm-list" role="list">
+            <li id="insertion-sort" class="algorithm-item"><a href="#insertion-sort"><span
+                  class="algorithm-name">插入排序</span><span class="algorithm-meta">折半插入 · 直接插入</span><svg class="icon"
+                  aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="shell-sort" class="algorithm-item"><a href="#shell-sort"><span
+                  class="algorithm-name">希尔排序</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="bubble-sort" class="algorithm-item"><a href="#bubble-sort"><span
+                  class="algorithm-name">冒泡排序</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="quick-sort" class="algorithm-item"><a href="#quick-sort"><span
+                  class="algorithm-name">快速排序</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="selection-sort" class="algorithm-item"><a href="#selection-sort"><span
+                  class="algorithm-name">选择排序</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="merge-sort" class="algorithm-item"><a href="#merge-sort"><span
+                  class="algorithm-name">归并排序</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="heap-sort" class="algorithm-item"><a href="#heap-sort"><span class="algorithm-name">堆排序</span><svg
+                  class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="radix-sort" class="algorithm-item"><a href="#radix-sort"><span
+                  class="algorithm-name">基数排序</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="counting-sort" class="algorithm-item"><a href="#counting-sort"><span
+                  class="algorithm-name">计数排序</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="bucket-sort" class="algorithm-item"><a href="#bucket-sort"><span
+                  class="algorithm-name">桶排序</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+          </ul>
+        </article>
+
+        <article id="heaps" class="category-card">
+          <header class="category-header">
+            <span class="category-icon tone-pink"><svg class="icon" aria-hidden="true">
+                <use href="#i-heap"></use>
+              </svg></span>
+            <div class="category-heading"><span>CHAPTER 05</span>
+              <h3>堆类数据结构</h3>
+            </div>
+            <span class="topic-count">5 个主题</span>
+          </header>
+          <p>探索优先队列背后的不同实现，以及它们如何维护秩序。</p>
+          <ul class="algorithm-list" role="list">
+            <li id="heap" class="algorithm-item"><a href="#heap"><span class="algorithm-name">堆</span><svg class="icon"
+                  aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="binomial-queue" class="algorithm-item"><a href="#binomial-queue"><span
+                  class="algorithm-name">二项队列</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="fibonacci-heap" class="algorithm-item"><a href="#fibonacci-heap"><span
+                  class="algorithm-name">斐波那契堆</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="leftist-heap" class="algorithm-item"><a href="#leftist-heap"><span
+                  class="algorithm-name">左偏堆</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="skew-heap" class="algorithm-item"><a href="#skew-heap"><span class="algorithm-name">斜堆</span><svg
+                  class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+          </ul>
+        </article>
+
+        <article id="graphs" class="category-card">
+          <header class="category-header">
+            <span class="category-icon tone-green"><svg class="icon" aria-hidden="true">
+                <use href="#i-graph"></use>
+              </svg></span>
+            <div class="category-heading"><span>CHAPTER 06</span>
+              <h3>图算法</h3>
+            </div>
+            <span class="topic-count">9 个主题</span>
+          </header>
+          <p>沿着节点与边前进，理解遍历、连通、最短路径与生成树。</p>
+          <ul class="algorithm-list" role="list">
+            <li id="bfs" class="algorithm-item"><a href="#bfs"><span class="algorithm-name">广度优先搜索</span><span
+                  class="algorithm-meta">BFS</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="dfs" class="algorithm-item"><a href="#dfs"><span class="algorithm-name">深度优先搜索</span><span
+                  class="algorithm-meta">DFS</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="connected-components" class="algorithm-item"><a href="#connected-components"><span
+                  class="algorithm-name">连通分量</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="dijkstra" class="algorithm-item"><a href="#dijkstra"><span class="algorithm-name">Dijkstra
+                  最短路径</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="prim" class="algorithm-item"><a href="#prim"><span class="algorithm-name">Prim 最小生成树</span><svg
+                  class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="topological-sort-indegree" class="algorithm-item"><a href="#topological-sort-indegree"><span
+                  class="algorithm-name">拓扑排序</span><span class="algorithm-meta">使用入度数组</span><svg class="icon"
+                  aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="topological-sort-dfs" class="algorithm-item"><a href="#topological-sort-dfs"><span
+                  class="algorithm-name">拓扑排序</span><span class="algorithm-meta">使用 DFS</span><svg class="icon"
+                  aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="floyd-warshall" class="algorithm-item"><a href="#floyd-warshall"><span
+                  class="algorithm-name">Floyd-Warshall</span><span class="algorithm-meta">全源最短路径</span><svg
+                  class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="kruskal" class="algorithm-item"><a href="#kruskal"><span class="algorithm-name">Kruskal
+                  最小生成树</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+          </ul>
+        </article>
+
+        <article id="dynamic-programming" class="category-card">
+          <header class="category-header">
+            <span class="category-icon tone-purple"><svg class="icon" aria-hidden="true">
+                <use href="#i-dp"></use>
+              </svg></span>
+            <div class="category-heading"><span>CHAPTER 07</span>
+              <h3>动态规划</h3>
+            </div>
+            <span class="topic-count">3 个主题</span>
+          </header>
+          <p>记录子问题的答案，让重复计算变成清晰的状态转移。</p>
+          <ul class="algorithm-list" role="list">
+            <li id="fibonacci-dp" class="algorithm-item"><a href="#fibonacci-dp"><span class="algorithm-name">计算第 n
+                  个斐波那契数</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="coin-change" class="algorithm-item"><a href="#coin-change"><span
+                  class="algorithm-name">找零问题</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="lcs" class="algorithm-item"><a href="#lcs"><span class="algorithm-name">最长公共子序列</span><span
+                  class="algorithm-meta">LCS</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+          </ul>
+        </article>
+
+        <article id="geometry" class="category-card">
+          <header class="category-header">
+            <span class="category-icon tone-sky"><svg class="icon" aria-hidden="true">
+                <use href="#i-geometry"></use>
+              </svg></span>
+            <div class="category-heading"><span>CHAPTER 08</span>
+              <h3>几何算法</h3>
+            </div>
+            <span class="topic-count">5 个主题</span>
+          </header>
+          <p>用矩阵连接代数与空间，看见坐标变换的每一步。</p>
+          <ul class="algorithm-list" role="list">
+            <li id="rotation-scale-2d" class="algorithm-item"><a href="#rotation-scale-2d"><span
+                  class="algorithm-name">二维旋转与缩放矩阵</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="rotation-translation-2d" class="algorithm-item"><a href="#rotation-translation-2d"><span
+                  class="algorithm-name">二维旋转与平移矩阵</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="coordinate-transform-2d" class="algorithm-item"><a href="#coordinate-transform-2d"><span
+                  class="algorithm-name">二维坐标系变换</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="rotation-scale-3d" class="algorithm-item"><a href="#rotation-scale-3d"><span
+                  class="algorithm-name">三维旋转与缩放矩阵</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="coordinate-transform-3d" class="algorithm-item"><a href="#coordinate-transform-3d"><span
+                  class="algorithm-name">三维坐标系变换</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+          </ul>
+        </article>
+
+        <article id="others" class="category-card">
+          <header class="category-header">
+            <span class="category-icon tone-orange"><svg class="icon" aria-hidden="true">
+                <use href="#i-more"></use>
+              </svg></span>
+            <div class="category-heading"><span>CHAPTER 09</span>
+              <h3>其他</h3>
+            </div>
+            <span class="topic-count">2 个主题</span>
+          </header>
+          <p>更多值得掌握的经典结构，用巧妙的方法解决实际问题。</p>
+          <ul class="algorithm-list" role="list">
+            <li id="union-find" class="algorithm-item"><a href="#union-find"><span class="algorithm-name">并查集</span><svg
+                  class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+            <li id="huffman-coding" class="algorithm-item"><a href="#huffman-coding"><span
+                  class="algorithm-name">哈夫曼编码</span><svg class="icon" aria-hidden="true">
+                  <use href="#i-arrow"></use>
+                </svg></a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <aside class="side-tools" aria-label="页面工具">
+    <ul id="side-tools-list" class="side-tools-list side-tools-show-handle border-box" aria-label="页面设置"
+      aria-hidden="true" inert>
+      <li class="tools-item tool-font-adjust-plus flex-center">
+        <button class="tool-button" type="button" aria-label="放大页面字体" title="放大字体">
+          <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+        </button>
+      </li>
+      <li class="tools-item tool-font-adjust-minus flex-center">
+        <button class="tool-button" type="button" aria-label="缩小页面字体" title="缩小字体">
+          <i class="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i>
+        </button>
+      </li>
+      <li class="tools-item tool-toggle-theme-mode flex-center">
+        <button class="tool-button" type="button" aria-label="切换到深色主题" aria-pressed="false" title="切换主题">
+          <i class="fa-solid fa-moon theme-icon" aria-hidden="true"></i>
+          <i class="fa-solid fa-sun theme-icon" aria-hidden="true"></i>
+        </button>
+      </li>
+      <li class="tools-item tool-scroll-to-bottom flex-center">
+        <button class="tool-button" type="button" aria-label="滚动到页面底部" title="滚动到底部">
+          <i class="fa-solid fa-down-long arrow-down" aria-hidden="true"></i>
+        </button>
+      </li>
+    </ul>
+    <ul class="exposed-tools-list border-box">
+      <li class="tools-item tool-toggle-show flex-center">
+        <button class="tool-button tool-toggle-button" type="button" aria-label="展开页面工具" aria-expanded="false"
+          aria-controls="side-tools-list" title="页面设置">
+          <i class="fa-solid fa-gear tool-gear" aria-hidden="true"></i>
+        </button>
+      </li>
+      <li class="tools-item tool-scroll-to-top flex-center show-percent" hidden>
+        <button class="tool-button scroll-top-button" type="button" aria-label="返回顶部" title="返回顶部">
+          <i class="fa-solid fa-up-long arrow" aria-hidden="true"></i>
+          <span class="percent" aria-hidden="true">0%</span>
+        </button>
+      </li>
+    </ul>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <div class="github-profile">
+        <img class="github-logo" src="./assets/images/GitHub.svg" width="24" height="24" alt="GitHub">
+        <a href="https://github.com/Wu-Jackie" target="_blank" rel="noopener noreferrer"
+          aria-label="访问Jackie的GitHub主页">Jackie</a>
+      </div>
+      <span>無限進步</span>
+    </div>
+  </footer>
+</body>
+
+</html>
