@@ -8,7 +8,7 @@
         <h3 id="directory-${group.id}">${group.title}</h3>
         <ul>
           ${group.algorithms.map((algorithm) => `
-            <li><a href="${siteUrl(algorithm.href)}">${algorithm.name}</a></li>`).join("")}
+            <li><a href="${algorithm.href}">${algorithm.name}</a></li>`).join("")}
         </ul>
       </section>`).join("");
   }
@@ -114,6 +114,69 @@
     }
   }
 
+  class DsvAnimationControls extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.rendered) {
+        return;
+      }
+
+      this.innerHTML = `
+        <section id="animation-controls" class="visualization-panel animation-controls" aria-labelledby="animation-title">
+          <div class="visualization-panel-heading">
+            <div>
+              <span class="visualization-section-label">ANIMATION CONTROLS</span>
+              <h2 id="animation-title">通用动画控制</h2>
+            </div>
+            <button id="move-controls-button" class="visualization-button" type="button">移至顶部</button>
+          </div>
+
+          <div class="animation-settings">
+            <div class="playback-buttons" role="group" aria-label="动画播放控制">
+              <button id="undo-button" class="visualization-button" type="button">
+                <i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span>撤销操作</span>
+              </button>
+              <button id="step-back-button" class="visualization-button" type="button">
+                <i class="fa-solid fa-backward-step" aria-hidden="true"></i><span>后退一步</span>
+              </button>
+              <button id="play-button" class="visualization-button" type="button">
+                <i id="play-icon" class="fa-solid fa-play" aria-hidden="true"></i><span id="play-text">播放</span>
+              </button>
+              <button id="step-forward-button" class="visualization-button" type="button">
+                <i class="fa-solid fa-forward-step" aria-hidden="true"></i><span>向前一步</span>
+              </button>
+              <button id="skip-forward-button" class="visualization-button" type="button">
+                <i class="fa-solid fa-forward-fast" aria-hidden="true"></i><span>快进</span>
+              </button>
+            </div>
+
+            <div class="speed-control">
+              <div class="speed-label-row">
+                <label for="animation-speed">动画速度</label>
+                <output id="speed-value" for="animation-speed">1×</output>
+              </div>
+              <input id="animation-speed" name="speed" type="range" min="0.5" max="2" step="0.25" value="1">
+            </div>
+
+            <form id="canvas-size-form" class="canvas-size-form" method="get" aria-label="调整画布尺寸">
+              <div class="canvas-field">
+                <label for="canvas-width">宽度</label>
+                <input id="canvas-width" name="width" type="number" min="320" max="1400" step="20" value="1000"
+                  inputmode="numeric" required>
+              </div>
+              <div class="canvas-field">
+                <label for="canvas-height">高度</label>
+                <input id="canvas-height" name="height" type="number" min="260" max="800" step="20" value="420"
+                  inputmode="numeric" required>
+              </div>
+              <button class="visualization-button" type="submit">应用尺寸</button>
+            </form>
+          </div>
+        </section>`;
+      this.dataset.rendered = "true";
+    }
+  }
+
+  customElements.define("dsv-animation-controls", DsvAnimationControls);
   customElements.define("dsv-header", DsvHeader);
   customElements.define("dsv-tools", DsvTools);
   customElements.define("dsv-footer", DsvFooter);

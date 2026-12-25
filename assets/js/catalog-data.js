@@ -6,7 +6,7 @@ window.DSV = {
       id: "basic",
       title: "基础结构",
       algorithms: [
-        { name: "栈（数组实现）", href: "./index.html#stack-array" },
+        { name: "栈（数组实现）", href: "./StackArray.html" },
         { name: "栈（链表实现）", href: "./index.html#stack-linked" },
         { name: "队列（数组实现）", href: "./index.html#queue-array" },
         { name: "队列（链表实现）", href: "./index.html#queue-linked" },
