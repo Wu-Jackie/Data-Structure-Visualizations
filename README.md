@@ -1,0 +1,109 @@
+# 数据结构算法可视化
+
+用可交互的分步动画理解数据结构。无需安装，打开浏览器即可开始学习。
+
+# 功能特性
+
+- **分步演示**：同步展示操作过程、指针变化和状态说明。
+- **动画回放**：支持播放、暂停、逐帧前进/后退、快进、撤销和重做。
+- **交互练习**：自由输入元素，观察重复值、空状态和容量边界。
+- **个性化设置**：调整数组容量、动画速度、画布尺寸、主题和字体大小。
+- **多端适配**：支持移动端、键盘操作和减少动态效果偏好。
+
+# 快速开始
+
+## 方式一：直接打开
+
+使用现代浏览器打开 [index.html](./index.html)，从首页选择想学习的数据结构。
+
+## 方式二：启动本地服务器
+
+在项目目录运行：
+
+```powershell
+python -m http.server 8080
+```
+
+然后访问 `http://localhost:8080/`。
+
+项目使用原生 HTML、CSS 和 JavaScript，无需安装依赖或执行构建。
+
+# 可视化页面
+
+| 页面 | 支持操作 | 学习重点 |
+| --- | --- | --- |
+| [栈（数组实现）](./StackArray.html) | 入栈、出栈、查看栈顶、清空 | 数组下标、top 指针、剩余容量 |
+| [栈（链表实现）](./StackLL.html) | 入栈、出栈、查看栈顶、清空 | 节点、data、next、top 引用 |
+| [队列（数组实现）](./QueueArray.html) | 入队、出队、查看队头、清空 | 循环数组、front/rear 回绕 |
+
+数组栈和数组队列的容量均可设置为 1～30。修改容量会清空当前数据和操作历史。
+
+其他算法分类已展示在首页目录中，将随项目迭代逐步开放独立页面。
+
+# 动画控制
+
+| 控件 | 作用 |
+| --- | --- |
+| 撤销操作 | 恢复到上一操作之前的状态 |
+| 后退一步 | 回退一个动画步骤 |
+| 播放 / 暂停 | 连续播放或暂停在当前步骤 |
+| 向前一步 | 前进一个动画步骤 |
+| 快进 | 立即完成当前操作 |
+
+后退或撤销后点击“播放”，可从当前位置连续播放到最终状态。
+
+# 技术栈
+
+- HTML5、CSS3、原生 JavaScript
+- Web Components：复用页头、页脚、工具和动画控件
+- CSS Grid / Flexbox：构建响应式布局
+- Font Awesome：提供界面图标
+
+# 项目结构
+
+```text
+├── index.html                    # 首页
+├── template.html                 # 新算法页面模板
+├── StackArray.html               # 数组栈
+├── StackLL.html                  # 链表栈
+├── QueueArray.html               # 数组队列
+└── assets/
+    ├── css/                      # 共享样式与各算法样式
+    ├── js/
+    │   ├── animation-controller.js
+    │   ├── catalog-data.js        # 公共目录与页面链接
+    │   ├── components.js          # 共享组件
+    │   └── ...                    # 各算法交互逻辑
+    └── images/
+```
+
+# 路线图
+
+- [ ] 队列的链表实现
+- [ ] 列表的数组与链表实现
+- [ ] 递归、查找和排序算法
+- [ ] 树、堆、图和动态规划可视化
+- [ ] 持续改进移动端体验与可访问性
+
+路线图用于记录发展方向，具体内容和顺序可能随项目演进调整。
+
+# 参与贡献
+
+欢迎提交 Issue 或 Pull Request，补充新算法、修复问题或改进学习体验。
+
+添加算法页面时，请按以下流程进行：
+
+1. 复制 `template.html`，添加算法操作区和可视化区域。
+2. 创建对应的 CSS 与 JavaScript 文件。
+3. 使用 `window.DSV.AnimationController` 生成和播放步骤帧。
+4. 更新 `index.html` 和 `assets/js/catalog-data.js`，统一使用相对链接。
+5. 验证核心操作、动画历史、输入边界和移动端布局。
+
+提交前建议运行：
+
+```powershell
+node --check assets/js/your-algorithm.js
+git diff --check
+```
+
+提交信息遵循 [Conventional Commits](https://www.conventionalcommits.org/zh-hans/)，例如 `feat: add linked queue visualization`。
