@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="通过循环数组、front 队头指针和 rear 队尾指针，逐步学习队列的入队、出队与队头读取操作。">
+  <meta name="theme-color" content="#213183">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") || "light dark";
+    } catch { }
+  </script>
+  <link rel="icon" type="image/png" href="./assets/images/Logo.png">
+  <title>队列（数组实现） | 数据结构算法可视化</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <link rel="stylesheet" href="./assets/css/template.css">
+  <link rel="stylesheet" href="./assets/css/visualization.css">
+  <link rel="stylesheet" href="./assets/css/queue-array.css">
+  <script defer src="./assets/js/catalog-data.js"></script>
+  <script defer src="./assets/js/components.js"></script>
+  <script defer src="./assets/js/template.js"></script>
+  <script defer src="./assets/js/animation-controller.js"></script>
+  <script defer src="./assets/js/queue-array.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#algorithm-content">跳转到算法内容</a>
+  <dsv-header></dsv-header>
+
+  <main id="algorithm-content" class="algorithm-main container" tabindex="-1">
+    <header class="algorithm-header">
+      <h1>队列（数组实现）</h1>
+      <p class="algorithm-description">用循环数组保存元素，通过 front 定位队头、rear 指向下一写入位置，直观理解队列“先入先出”的工作方式。</p>
+    </header>
+
+    <section class="algorithm-workspace visualization-demo" aria-label="队列（数组实现）可视化工作区">
+      <section class="visualization-panel visualization-algorithm-controls" aria-labelledby="queue-controls-title">
+        <div class="visualization-panel-heading">
+          <div>
+            <h2 id="queue-controls-title">算法操作</h2>
+          </div>
+          <form id="queue-capacity-form" class="queue-capacity-form" action="./QueueArray.html" method="get"
+            aria-label="设置数组长度">
+            <div class="canvas-field">
+              <label for="queue-capacity-input">数组长度</label>
+              <input id="queue-capacity-input" name="capacity" type="number" min="1" max="30" step="1" value="12"
+                inputmode="numeric" required aria-describedby="queue-input-help">
+            </div>
+            <button id="apply-capacity-button" class="visualization-button" type="submit">应用</button>
+          </form>
+        </div>
+
+        <div class="visualization-command-row">
+          <form id="queue-enqueue-form" class="visualization-command-form" action="./QueueArray.html" method="get"
+            aria-labelledby="queue-controls-title">
+            <div class="visualization-field">
+              <label for="queue-value">入队元素</label>
+              <div class="visualization-input-row">
+                <input id="queue-value" name="value" type="text" required maxlength="8" autocomplete="off"
+                  autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-describedby="queue-input-help">
+                <button id="enqueue-button" class="button button-primary" type="submit">入队</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="visualization-operation-buttons" role="group" aria-label="其他队列操作">
+            <button id="dequeue-button" class="visualization-button" type="button">出队</button>
+            <button id="peek-button" class="visualization-button" type="button">查看队头元素</button>
+            <button id="clear-button" class="visualization-button" type="button">清空队列</button>
+          </div>
+        </div>
+        <p id="queue-input-help" class="visualization-hint">每次入队一个元素，最多 8 个字符；front 指向队头，rear 指向下一写入位置，修改数组长度会清空队列和操作历史。</p>
+        <p id="operation-result" class="visualization-result" role="status" aria-live="polite" aria-atomic="true">
+          当前队列为空，请先添加元素。</p>
+      </section>
+
+      <section id="visualization-panel" class="visualization-panel queue-visualization"
+        aria-labelledby="visualization-title">
+        <div class="visualization-panel-heading">
+          <div>
+            <span class="visualization-section-label">VISUALIZATION</span>
+            <h2 id="visualization-title">循环数组与队头、队尾指针</h2>
+          </div>
+          <output id="animation-step" class="visualization-step-count">等待操作</output>
+        </div>
+
+        <div class="visualization-content-layout">
+          <div id="queue-viewport" class="visualization-viewport">
+            <output id="moving-value" class="queue-moving-value" aria-hidden="true" hidden></output>
+            <ol id="queue-array" class="queue-array" start="0" role="list" aria-label="循环数组元素及 front、rear 指针"></ol>
+          </div>
+
+          <aside class="visualization-inspector" aria-label="队列状态">
+            <div class="visualization-metric">
+              <span>front 指针</span>
+              <output id="front-value">0</output>
+            </div>
+            <div class="visualization-metric">
+              <span>rear 指针</span>
+              <output id="rear-value">0</output>
+            </div>
+            <div class="visualization-metric">
+              <span>元素数量</span>
+              <output id="size-value">0</output>
+            </div>
+            <div class="visualization-metric">
+              <span>剩余容量</span>
+              <output id="remaining-value">12</output>
+            </div>
+            <div class="visualization-current">
+              <span>当前步骤</span>
+              <p id="step-description" role="status" aria-live="polite" aria-atomic="true">等待执行队列操作。</p>
+            </div>
+          </aside>
+        </div>
+        <div class="visualization-progress-row">
+          <progress id="animation-progress" max="1" value="0" aria-label="当前动画进度"></progress>
+          <span>动画进度</span>
+        </div>
+      </section>
+
+      <dsv-animation-controls></dsv-animation-controls>
+      <noscript>
+        <p class="visualization-result">请启用 JavaScript，以使用数组队列可视化和动画控制。</p>
+      </noscript>
+    </section>
+  </main>
+
+  <dsv-tools></dsv-tools>
+  <dsv-footer></dsv-footer>
+</body>
+
+</html>
