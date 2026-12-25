@@ -1,3 +1,9 @@
+dsv-header,
+dsv-tools,
+dsv-footer {
+  display: contents;
+}
+
 .algorithm-directory {
   --directory-max-height: calc(100dvh - 96px);
   --directory-padding-y: 20px;

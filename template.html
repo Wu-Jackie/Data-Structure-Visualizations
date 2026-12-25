@@ -20,130 +20,16 @@
     crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="./assets/css/styles.css">
   <link rel="stylesheet" href="./assets/css/template.css">
+  <script defer src="./assets/js/catalog-data.js"></script>
+  <script defer src="./assets/js/components.js"></script>
   <script defer src="./assets/js/template.js"></script>
 </head>
 
 <body>
   <a class="skip-link" href="#algorithm-content">跳转到算法内容</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="./index.html#top" aria-label="数据结构可视化首页">
-        <img src="./assets/images/Jackie.svg" alt="Jackie 签名" width="114" height="51">
-        <span class="brand-divider" aria-hidden="true"></span>
-        <span class="brand-text">数据结构算法可视化</span>
-      </a>
-      <nav class="site-nav" aria-label="主导航">
-        <button class="menu-button directory-button" type="button" popovertarget="algorithm-directory"
-          popovertargetaction="toggle" aria-controls="algorithm-directory" aria-expanded="false">目录</button>
-      </nav>
-      <nav id="algorithm-directory" class="algorithm-directory" popover="auto" aria-label="算法目录">
-        <!-- 算法实现页面完成后，将下列链接替换为对应页面路径。 -->
-        <div class="directory-scroll">
-          <div class="directory-grid">
-          <section class="directory-group" aria-labelledby="directory-basic">
-            <h3 id="directory-basic">基础结构</h3>
-            <ul>
-              <li><a href="./index.html#stack">栈</a></li>
-              <li><a href="./index.html#queue">队列</a></li>
-              <li><a href="./index.html#list">列表</a></li>
-            </ul>
-          </section>
-          <section class="directory-group" aria-labelledby="directory-recursion">
-            <h3 id="directory-recursion">递归</h3>
-            <ul>
-              <li><a href="./index.html#factorial">阶乘</a></li>
-              <li><a href="./index.html#reverse-string">反转字符串</a></li>
-              <li><a href="./index.html#n-queens">N 皇后问题</a></li>
-            </ul>
-          </section>
-          <section class="directory-group" aria-labelledby="directory-indexing">
-            <h3 id="directory-indexing">索引与查找</h3>
-            <ul>
-              <li><a href="./index.html#search">二分查找与线性查找</a></li>
-              <li><a href="./index.html#bst">二叉搜索树</a></li>
-              <li><a href="./index.html#avl">AVL 树</a></li>
-              <li><a href="./index.html#red-black-tree">红黑树</a></li>
-              <li><a href="./index.html#splay-tree">伸展树</a></li>
-              <li><a href="./index.html#open-hash">开散列表</a></li>
-              <li><a href="./index.html#closed-hash-open-addressing">闭散列表（开放地址法）</a></li>
-              <li><a href="./index.html#closed-hash-buckets">闭散列表（分桶）</a></li>
-              <li><a href="./index.html#trie">Trie</a></li>
-              <li><a href="./index.html#radix-tree">基数树</a></li>
-              <li><a href="./index.html#tst">三叉搜索树</a></li>
-              <li><a href="./index.html#b-tree">B 树</a></li>
-              <li><a href="./index.html#b-plus-tree">B+ 树</a></li>
-            </ul>
-          </section>
-          <section class="directory-group" aria-labelledby="directory-sorting">
-            <h3 id="directory-sorting">排序</h3>
-            <ul>
-              <li><a href="./index.html#insertion-sort">插入排序</a></li>
-              <li><a href="./index.html#shell-sort">希尔排序</a></li>
-              <li><a href="./index.html#bubble-sort">冒泡排序</a></li>
-              <li><a href="./index.html#quick-sort">快速排序</a></li>
-              <li><a href="./index.html#selection-sort">选择排序</a></li>
-              <li><a href="./index.html#merge-sort">归并排序</a></li>
-              <li><a href="./index.html#heap-sort">堆排序</a></li>
-              <li><a href="./index.html#radix-sort">基数排序</a></li>
-              <li><a href="./index.html#counting-sort">计数排序</a></li>
-              <li><a href="./index.html#bucket-sort">桶排序</a></li>
-            </ul>
-          </section>
-          <section class="directory-group" aria-labelledby="directory-heaps">
-            <h3 id="directory-heaps">堆类结构</h3>
-            <ul>
-              <li><a href="./index.html#heap">堆</a></li>
-              <li><a href="./index.html#binomial-queue">二项队列</a></li>
-              <li><a href="./index.html#fibonacci-heap">斐波那契堆</a></li>
-              <li><a href="./index.html#leftist-heap">左偏堆</a></li>
-              <li><a href="./index.html#skew-heap">斜堆</a></li>
-            </ul>
-          </section>
-          <section class="directory-group" aria-labelledby="directory-graphs">
-            <h3 id="directory-graphs">图算法</h3>
-            <ul>
-              <li><a href="./index.html#bfs">广度优先搜索</a></li>
-              <li><a href="./index.html#dfs">深度优先搜索</a></li>
-              <li><a href="./index.html#connected-components">连通分量</a></li>
-              <li><a href="./index.html#dijkstra">Dijkstra 最短路径</a></li>
-              <li><a href="./index.html#prim">Prim 最小生成树</a></li>
-              <li><a href="./index.html#topological-sort-indegree">拓扑排序（入度数组）</a></li>
-              <li><a href="./index.html#topological-sort-dfs">拓扑排序（DFS）</a></li>
-              <li><a href="./index.html#floyd-warshall">Floyd-Warshall</a></li>
-              <li><a href="./index.html#kruskal">Kruskal 最小生成树</a></li>
-            </ul>
-          </section>
-          <section class="directory-group" aria-labelledby="directory-dp">
-            <h3 id="directory-dp">动态规划</h3>
-            <ul>
-              <li><a href="./index.html#fibonacci-dp">计算第 n 个斐波那契数</a></li>
-              <li><a href="./index.html#coin-change">找零问题</a></li>
-              <li><a href="./index.html#lcs">最长公共子序列</a></li>
-            </ul>
-          </section>
-          <section class="directory-group" aria-labelledby="directory-geometry">
-            <h3 id="directory-geometry">几何算法</h3>
-            <ul>
-              <li><a href="./index.html#rotation-scale-2d">二维旋转与缩放矩阵</a></li>
-              <li><a href="./index.html#rotation-translation-2d">二维旋转与平移矩阵</a></li>
-              <li><a href="./index.html#coordinate-transform-2d">二维坐标系变换</a></li>
-              <li><a href="./index.html#rotation-scale-3d">三维旋转与缩放矩阵</a></li>
-              <li><a href="./index.html#coordinate-transform-3d">三维坐标系变换</a></li>
-            </ul>
-          </section>
-          <section class="directory-group" aria-labelledby="directory-others">
-            <h3 id="directory-others">其他</h3>
-            <ul>
-              <li><a href="./index.html#union-find">并查集</a></li>
-              <li><a href="./index.html#huffman-coding">哈夫曼编码</a></li>
-            </ul>
-          </section>
-          </div>
-        </div>
-      </nav>
-    </div>
-  </header>
+  <!-- 公共部件由 components.js 生成；复制到子目录时，调整 head 中的资源路径。 -->
+  <dsv-header></dsv-header>
 
   <main id="algorithm-content" class="algorithm-main container" tabindex="-1">
     <!-- 复制模板后，替换算法名称、简介、页面标题和描述。 -->
@@ -157,57 +43,8 @@
     </section>
   </main>
 
-  <aside class="side-tools" aria-label="页面工具">
-    <ul id="side-tools-list" class="side-tools-list side-tools-show-handle border-box" aria-label="页面设置"
-      aria-hidden="true" inert>
-      <li class="tools-item tool-font-adjust-plus flex-center">
-        <button class="tool-button" type="button" aria-label="放大页面字体" title="放大字体">
-          <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
-        </button>
-      </li>
-      <li class="tools-item tool-font-adjust-minus flex-center">
-        <button class="tool-button" type="button" aria-label="缩小页面字体" title="缩小字体">
-          <i class="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i>
-        </button>
-      </li>
-      <li class="tools-item tool-toggle-theme-mode flex-center">
-        <button class="tool-button" type="button" aria-label="切换到深色主题" aria-pressed="false" title="切换主题">
-          <i class="fa-solid fa-moon theme-icon" aria-hidden="true"></i>
-          <i class="fa-solid fa-sun theme-icon" aria-hidden="true"></i>
-        </button>
-      </li>
-      <li class="tools-item tool-scroll-to-bottom flex-center">
-        <button class="tool-button" type="button" aria-label="滚动到页面底部" title="滚动到底部">
-          <i class="fa-solid fa-down-long arrow-down" aria-hidden="true"></i>
-        </button>
-      </li>
-    </ul>
-    <ul class="exposed-tools-list border-box">
-      <li class="tools-item tool-toggle-show flex-center">
-        <button class="tool-button tool-toggle-button" type="button" aria-label="展开页面工具" aria-expanded="false"
-          aria-controls="side-tools-list" title="页面设置">
-          <i class="fa-solid fa-gear tool-gear" aria-hidden="true"></i>
-        </button>
-      </li>
-      <li class="tools-item tool-scroll-to-top flex-center show-percent" hidden>
-        <button class="tool-button scroll-top-button" type="button" aria-label="返回顶部" title="返回顶部">
-          <i class="fa-solid fa-up-long arrow" aria-hidden="true"></i>
-          <span class="percent" aria-hidden="true">0%</span>
-        </button>
-      </li>
-    </ul>
-  </aside>
-
-  <footer class="site-footer">
-    <div class="container footer-bottom">
-      <div class="github-profile">
-        <img class="github-logo" src="./assets/images/GitHub.svg" width="24" height="24" alt="GitHub">
-        <a href="https://github.com/Wu-Jackie" target="_blank" rel="noopener noreferrer"
-          aria-label="访问Jackie的GitHub主页">Jackie</a>
-      </div>
-      <span>無限進步</span>
-    </div>
-  </footer>
+  <dsv-tools></dsv-tools>
+  <dsv-footer></dsv-footer>
 </body>
 
 </html>
