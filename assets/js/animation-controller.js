@@ -96,7 +96,7 @@ window.DSV.AnimationController = class AnimationController {
 
     this.undoButton.disabled = !isActive && this.history.length === 0;
     this.stepBackButton.disabled = !canGoBack;
-    this.playButton.disabled = !isActive;
+    this.playButton.disabled = !isActive && this.future.length === 0;
     this.stepForwardButton.disabled = isPlaying || (!isActive && this.future.length === 0);
     this.skipForwardButton.disabled = !isActive && this.future.length === 0;
     this.playText.textContent = isPlaying ? "暂停" : "播放";
@@ -122,12 +122,12 @@ window.DSV.AnimationController = class AnimationController {
       if (this.activeAnimation.index < lastIndex) {
         this.activeAnimation.index++;
         this.render();
+      }
 
-        if (this.activeAnimation.index === lastIndex) {
-          this.finishCommand();
-        } else {
-          this.scheduleNextFrame();
-        }
+      if (this.activeAnimation.index === lastIndex) {
+        this.finishCommand();
+      } else {
+        this.scheduleNextFrame();
       }
     }, Math.max(120, 700 / this.speed));
   }
@@ -155,6 +155,7 @@ window.DSV.AnimationController = class AnimationController {
     }
 
     const completed = this.activeAnimation;
+    const shouldContinue = completed.playing && this.future.length > 0;
     this.clearPlayTimer();
     this.activeAnimation = null;
 
@@ -170,7 +171,15 @@ window.DSV.AnimationController = class AnimationController {
 
     this.onComplete(completed, this);
     this.onStatus(completed.result);
+
+    if (shouldContinue) {
+      const next = this.future.shift();
+      this.activeAnimation = { ...next, index: 0, playing: true };
+      this.onStatus(`正在执行：${next.label}`);
+    }
+
     this.render();
+    this.scheduleNextFrame();
   }
 
   reset() {
@@ -233,6 +242,15 @@ window.DSV.AnimationController = class AnimationController {
 
   togglePlay() {
     if (!this.activeAnimation) {
+      const next = this.future.shift();
+      if (!next) {
+        return;
+      }
+
+      this.activeAnimation = { ...next, index: 0, playing: true };
+      this.onStatus(`正在执行：${next.label}`);
+      this.render();
+      this.scheduleNextFrame();
       return;
     }
 
