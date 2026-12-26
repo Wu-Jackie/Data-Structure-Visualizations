@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="通过字符串拆分、递归活动记录和回溯拼接，逐步学习递归反转字符串的完整过程。">
+  <meta name="theme-color" content="#213183">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") || "light dark";
+    } catch { }
+  </script>
+  <link rel="icon" type="image/png" href="./assets/images/Logo.png">
+  <title>递归反转字符串 | 数据结构算法可视化</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <link rel="stylesheet" href="./assets/css/template.css">
+  <link rel="stylesheet" href="./assets/css/visualization.css">
+  <link rel="stylesheet" href="./assets/css/rec-reverse.css">
+  <script defer src="./assets/js/catalog-data.js"></script>
+  <script defer src="./assets/js/components.js"></script>
+  <script defer src="./assets/js/template.js"></script>
+  <script defer src="./assets/js/animation-controller.js"></script>
+  <script defer src="./assets/js/rec-reverse.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#algorithm-content">跳转到算法内容</a>
+  <dsv-header></dsv-header>
+
+  <main id="algorithm-content" class="algorithm-main container" tabindex="-1">
+    <header class="algorithm-header">
+      <h1>递归反转字符串</h1>
+      <p class="algorithm-description">将 reverse(word) 分解为 reverse(word[1:]) + word[0]，先递归处理剩余字符，再在回溯时把首字符接到子问题结果末尾。</p>
+    </header>
+
+    <section class="algorithm-workspace visualization-demo" aria-label="递归反转字符串可视化工作区">
+      <section class="visualization-panel visualization-algorithm-controls" aria-labelledby="reverse-controls-title">
+        <div class="visualization-panel-heading">
+          <div>
+            <h2 id="reverse-controls-title">算法操作</h2>
+          </div>
+        </div>
+
+        <div class="visualization-command-row">
+          <form id="reverse-form" class="visualization-command-form" action="./RecReverse.html" method="get"
+            aria-labelledby="reverse-controls-title">
+            <div class="visualization-field">
+              <label for="reverse-word">输入字符串</label>
+              <div class="visualization-input-row">
+                <input id="reverse-word" name="word" type="text" required maxlength="20" value="recursion"
+                  autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"
+                  aria-describedby="reverse-input-help">
+                <button id="reverse-button" class="button button-primary" type="submit">开始反转</button>
+              </div>
+            </div>
+          </form>
+          <div class="visualization-operation-buttons" role="group" aria-label="其他操作">
+            <button id="clear-button" class="visualization-button" type="button" disabled>重置</button>
+          </div>
+        </div>
+        <p id="reverse-input-help" class="visualization-hint">输入 1～10 个 Unicode 字符，空格会保留；支持中文和完整 emoji。递归会继续拆到空字符串，并将其作为基准情况返回。</p>
+        <p id="operation-result" class="visualization-result" role="status" aria-live="polite" aria-atomic="true">
+          输入字符串后开始反转，观察子问题和回溯拼接过程。</p>
+      </section>
+
+      <section id="visualization-panel" class="visualization-panel reverse-visualization"
+        aria-labelledby="visualization-title">
+        <div class="visualization-panel-heading">
+          <div>
+            <span class="visualization-section-label">VISUALIZATION</span>
+            <h2 id="visualization-title">递归伪代码与活动记录</h2>
+          </div>
+          <output id="animation-step" class="visualization-step-count">等待操作</output>
+        </div>
+
+        <div class="visualization-content-layout">
+          <div id="reverse-viewport" class="visualization-viewport reverse-viewport">
+            <div class="reverse-stage">
+              <section class="reverse-code-panel" aria-labelledby="reverse-code-title">
+                <h3 id="reverse-code-title">递归伪代码</h3>
+                <ol id="reverse-code" class="reverse-code" start="1" aria-label="反转字符串递归伪代码">
+                  <li data-line="1"><code>reverse(word):</code></li>
+                  <li data-line="2"><code>if word == "":</code></li>
+                  <li data-line="3"><code>return word</code></li>
+                  <li data-line="4"><code>else:</code></li>
+                  <li data-line="5"><code>subProblem = word[1:]</code></li>
+                  <li data-line="6"><code>subSolution = reverse(subProblem)</code></li>
+                  <li data-line="7"><code>solution = subSolution + word[0]</code></li>
+                  <li data-line="8"><code>return solution</code></li>
+                </ol>
+              </section>
+
+              <section class="reverse-stack-panel" aria-labelledby="reverse-stack-title">
+                <h3 id="reverse-stack-title">活动记录（栈顶在上）</h3>
+                <output id="reverse-expression" class="reverse-expression">reverse(word) = reverse(word[1:]) + word[0]</output>
+                <ol id="recursion-stack" class="reverse-stack" role="list" aria-label="当前递归活动记录，最新调用在前"></ol>
+              </section>
+            </div>
+          </div>
+
+          <aside class="visualization-inspector" aria-label="递归状态">
+            <div class="visualization-metric">
+              <span>当前 word</span>
+              <output id="current-word">—</output>
+            </div>
+            <div class="visualization-metric">
+              <span>调用次数</span>
+              <output id="call-count">0</output>
+            </div>
+            <div class="visualization-metric">
+              <span>返回次数</span>
+              <output id="return-count">0</output>
+            </div>
+            <div class="visualization-metric">
+              <span>最大深度</span>
+              <output id="max-depth">0</output>
+            </div>
+            <div class="visualization-current">
+              <span>当前步骤</span>
+              <p id="step-description" role="status" aria-live="polite" aria-atomic="true">等待执行递归反转。</p>
+            </div>
+          </aside>
+        </div>
+        <div class="visualization-progress-row">
+          <progress id="animation-progress" max="1" value="0" aria-label="当前动画进度"></progress>
+          <span>动画进度</span>
+        </div>
+      </section>
+
+      <dsv-animation-controls></dsv-animation-controls>
+      <noscript>
+        <p class="visualization-result">请启用 JavaScript，以使用递归反转字符串可视化和动画控制。</p>
+      </noscript>
+    </section>
+  </main>
+
+  <dsv-tools></dsv-tools>
+  <dsv-footer></dsv-footer>
+</body>
+
+</html>

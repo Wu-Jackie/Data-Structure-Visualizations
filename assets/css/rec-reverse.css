@@ -1,0 +1,245 @@
+.reverse-viewport {
+  align-items: flex-start;
+  justify-content: safe center;
+}
+
+.reverse-stage {
+  display: grid;
+  grid-template-columns: minmax(250px, .9fr) minmax(300px, 1.1fr);
+  gap: 16px;
+  width: 100%;
+  min-width: 570px;
+  padding: 4px;
+}
+
+.reverse-code-panel,
+.reverse-stack-panel {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.reverse-code-panel h3,
+.reverse-stack-panel h3 {
+  margin: 0 0 12px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.reverse-code {
+  margin: 0;
+  padding-left: 34px;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.reverse-code li {
+  padding: 5px 7px;
+  border-left: 3px solid transparent;
+  border-radius: 4px;
+  line-height: 1.5;
+}
+
+.reverse-code li:nth-child(3),
+.reverse-code li:nth-child(n+5) {
+  padding-left: 14px;
+}
+
+.reverse-code code {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.reverse-code li.is-active {
+  border-left-color: var(--primary);
+  color: var(--primary);
+  background: var(--visualization-highlight);
+}
+
+.reverse-code li.is-active code {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.reverse-expression {
+  display: block;
+  min-height: 42px;
+  margin-bottom: 12px;
+  padding: 9px 11px;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  color: var(--primary);
+  background: var(--visualization-highlight);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.reverse-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reverse-frame-item {
+  min-width: 0;
+}
+
+.reverse-frame {
+  display: grid;
+  grid-template-rows: auto auto;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--canvas-soft);
+}
+
+.reverse-frame.is-active {
+  border-color: var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.reverse-frame.is-returning {
+  border-style: dashed;
+}
+
+.reverse-frame-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--primary);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.reverse-frame-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.reverse-frame-depth {
+  flex: 0 0 auto;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.reverse-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.reverse-field {
+  min-width: 0;
+  padding: 8px 9px;
+}
+
+.reverse-field:nth-child(even) {
+  border-left: 1px solid var(--hairline);
+}
+
+.reverse-field:nth-child(n+3) {
+  border-top: 1px solid var(--hairline);
+}
+
+.reverse-field-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.reverse-field-value {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.reverse-stack-empty {
+  display: flex;
+  min-height: 170px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  border: 1px dashed var(--hairline);
+  border-radius: 8px;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.reverse-stack-empty strong {
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.reverse-stack-empty span {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 1100px) {
+  .reverse-stage {
+    grid-template-columns: 1fr;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .reverse-visualization .visualization-inspector {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .reverse-code-panel,
+  .reverse-stack-panel {
+    padding: 11px;
+  }
+
+  .reverse-code code {
+    font-size: 11px;
+  }
+
+  .reverse-field {
+    padding: 7px;
+  }
+
+  .reverse-field-value {
+    font-size: 12px;
+  }
+
+  .reverse-visualization .visualization-inspector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .reverse-code li,
+  .reverse-frame {
+    transition: background-color .18s ease, border-color .18s ease, outline-color .18s ease;
+  }
+}

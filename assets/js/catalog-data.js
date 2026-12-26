@@ -19,7 +19,7 @@ window.DSV = {
       title: "递归",
       algorithms: [
         { name: "阶乘", href: "./RecFact.html" },
-        { name: "反转字符串", href: "./index.html#reverse-string" },
+        { name: "反转字符串", href: "./RecReverse.html" },
         { name: "N 皇后问题", href: "./index.html#n-queens" }
       ]
     },
