@@ -20,7 +20,7 @@ window.DSV = {
       algorithms: [
         { name: "阶乘", href: "./RecFact.html" },
         { name: "反转字符串", href: "./RecReverse.html" },
-        { name: "N 皇后问题", href: "./index.html#n-queens" }
+        { name: "N 皇后问题", href: "./RecQueens.html" }
       ]
     },
     {

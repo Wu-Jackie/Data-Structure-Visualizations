@@ -154,7 +154,7 @@
                 <label for="animation-speed">动画速度</label>
                 <output id="speed-value" for="animation-speed">1×</output>
               </div>
-              <input id="animation-speed" name="speed" type="range" min="0.5" max="2" step="0.25" value="1">
+              <input id="animation-speed" name="speed" type="range" min="0.5" max="3" step="0.25" value="1">
             </div>
 
             <form id="canvas-size-form" class="canvas-size-form" method="get" aria-label="调整画布尺寸">
@@ -165,7 +165,7 @@
               </div>
               <div class="canvas-field">
                 <label for="canvas-height">高度</label>
-                <input id="canvas-height" name="height" type="number" min="260" max="800" step="20" value="420"
+                <input id="canvas-height" name="height" type="number" min="260" max="1200" step="20" value="500"
                   inputmode="numeric" required>
               </div>
               <button class="visualization-button" type="submit">应用尺寸</button>

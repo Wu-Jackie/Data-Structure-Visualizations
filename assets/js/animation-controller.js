@@ -37,11 +37,11 @@ window.DSV.AnimationController = class AnimationController {
     this.future = [];
     this.activeAnimation = null;
     this.playTimer = 0;
-    this.speed = this.readNumberPreference("animation-speed", 1, 0.5, 2);
+    this.speed = this.readNumberPreference("animation-speed", 1, 0.5, 3);
     this.controlsAtTop = this.readPreference("controls-position") === "top";
 
     this.widthInput.value = String(this.readNumberPreference("canvas-width", 1000, 320, 1400));
-    this.heightInput.value = String(this.readNumberPreference("canvas-height", 420, 260, 800));
+    this.heightInput.value = String(this.readNumberPreference("canvas-height", 500, 260, 1200));
     this.speedInput.value = String(this.speed);
     this.speedValue.value = `${this.speed}×`;
     this.speedInput.setAttribute("aria-valuetext", `${this.speed} 倍速`);
@@ -315,7 +315,7 @@ window.DSV.AnimationController = class AnimationController {
 
   applyCanvasSize(persist) {
     const width = Math.min(1400, Math.max(320, Number(this.widthInput.value) || 1000));
-    const height = Math.min(800, Math.max(260, Number(this.heightInput.value) || 420));
+    const height = Math.min(1200, Math.max(260, Number(this.heightInput.value) || 500));
 
     this.widthInput.value = String(width);
     this.heightInput.value = String(height);
