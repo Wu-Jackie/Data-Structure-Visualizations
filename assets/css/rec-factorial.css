@@ -1,0 +1,240 @@
+.factorial-viewport {
+  align-items: flex-start;
+  justify-content: safe center;
+}
+
+.factorial-stage {
+  display: grid;
+  grid-template-columns: minmax(230px, .85fr) minmax(280px, 1.15fr);
+  gap: 16px;
+  width: 100%;
+  min-width: 540px;
+  padding: 4px;
+}
+
+.factorial-code-panel,
+.factorial-stack-panel {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.factorial-code-panel h3,
+.factorial-stack-panel h3 {
+  margin: 0 0 12px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.factorial-code {
+  margin: 0;
+  padding-left: 34px;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.factorial-code li {
+  padding: 5px 7px;
+  border-left: 3px solid transparent;
+  border-radius: 4px;
+  line-height: 1.5;
+}
+
+.factorial-code li:nth-child(3),
+.factorial-code li:nth-child(5),
+.factorial-code li:nth-child(6),
+.factorial-code li:nth-child(7) {
+  padding-left: 14px;
+}
+
+.factorial-code code {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.factorial-code li.is-active {
+  border-left-color: var(--primary);
+  color: var(--primary);
+  background: var(--visualization-highlight);
+}
+
+.factorial-code li.is-active code {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.factorial-expression {
+  display: block;
+  min-height: 42px;
+  margin-bottom: 12px;
+  padding: 9px 11px;
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  color: var(--primary);
+  background: var(--visualization-highlight);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.factorial-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.factorial-frame-item {
+  min-width: 0;
+}
+
+.factorial-frame {
+  display: grid;
+  grid-template-rows: auto auto;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--canvas-soft);
+}
+
+.factorial-frame.is-active {
+  border-color: var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.factorial-frame.is-returning {
+  border-style: dashed;
+}
+
+.factorial-frame-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--primary);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.factorial-frame-depth {
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.factorial-fields {
+  display: grid;
+  grid-template-columns: .7fr 1fr 1.3fr;
+}
+
+.factorial-field {
+  min-width: 0;
+  padding: 9px;
+}
+
+.factorial-field + .factorial-field {
+  border-left: 1px solid var(--hairline);
+}
+
+.factorial-field-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.factorial-field-value {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.factorial-stack-empty {
+  display: flex;
+  min-height: 170px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  border: 1px dashed var(--hairline);
+  border-radius: 8px;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.factorial-stack-empty strong {
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.factorial-stack-empty span {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 1100px) {
+  .factorial-stage {
+    grid-template-columns: 1fr;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .factorial-visualization .visualization-inspector {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .factorial-code-panel,
+  .factorial-stack-panel {
+    padding: 11px;
+  }
+
+  .factorial-code code {
+    font-size: 11px;
+  }
+
+  .factorial-fields {
+    grid-template-columns: .65fr 1fr 1.35fr;
+  }
+
+  .factorial-field {
+    padding: 7px;
+  }
+
+  .factorial-field-value {
+    font-size: 12px;
+  }
+
+  .factorial-visualization .visualization-inspector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .factorial-code li,
+  .factorial-frame {
+    transition: background-color .18s ease, border-color .18s ease, outline-color .18s ease;
+  }
+}

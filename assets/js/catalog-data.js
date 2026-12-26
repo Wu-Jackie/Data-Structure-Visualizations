@@ -18,7 +18,7 @@ window.DSV = {
       id: "recursion",
       title: "递归",
       algorithms: [
-        { name: "阶乘", href: "./index.html#factorial" },
+        { name: "阶乘", href: "./RecFact.html" },
         { name: "反转字符串", href: "./index.html#reverse-string" },
         { name: "N 皇后问题", href: "./index.html#n-queens" }
       ]
