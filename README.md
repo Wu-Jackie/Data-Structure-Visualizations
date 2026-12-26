@@ -35,6 +35,7 @@ python -m http.server 8080
 | [栈（数组实现）](./StackArray.html) | 入栈、出栈、查看栈顶、清空 | 数组下标、top 指针、剩余容量 |
 | [栈（链表实现）](./StackLL.html) | 入栈、出栈、查看栈顶、清空 | 节点、data、next、top 引用 |
 | [队列（数组实现）](./QueueArray.html) | 入队、出队、查看队头、清空 | 循环数组、front/rear 回绕 |
+| [队列（链表实现）](./QueueLL.html) | 入队、出队、查看队头、清空 | 节点、data、next、front/rear 引用 |
 
 数组栈和数组队列的容量均可设置为 1～30。修改容量会清空当前数据和操作历史。
 
@@ -67,6 +68,7 @@ python -m http.server 8080
 ├── StackArray.html               # 数组栈
 ├── StackLL.html                  # 链表栈
 ├── QueueArray.html               # 数组队列
+├── QueueLL.html                  # 链表队列
 └── assets/
     ├── css/                      # 共享样式与各算法样式
     ├── js/
@@ -79,7 +81,7 @@ python -m http.server 8080
 
 # 路线图
 
-- [ ] 队列的链表实现
+- [x] 队列的链表实现
 - [ ] 列表的数组与链表实现
 - [ ] 递归、查找和排序算法
 - [ ] 树、堆、图和动态规划可视化
