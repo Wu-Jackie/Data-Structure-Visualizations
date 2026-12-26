@@ -1,0 +1,317 @@
+.list-operation-form {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.list-operation-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(110px, 160px);
+  gap: 12px;
+}
+
+.list-operation-fields .visualization-field {
+  min-width: 0;
+}
+
+.list-operation-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.list-linked-viewport {
+  align-items: safe center;
+  justify-content: safe center;
+}
+
+.list-linked-stage {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-start;
+  width: max-content;
+  min-width: 100%;
+}
+
+.list-operation-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  min-height: 134px;
+}
+
+.list-operation-label {
+  margin-bottom: 8px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.list-operation-hint {
+  padding: 8px 12px;
+  border: 1px dashed var(--hairline);
+  border-radius: 8px;
+  color: var(--ink-faint);
+  font-size: 12px;
+}
+
+.list-operation-value {
+  max-width: 240px;
+  padding: 8px 12px;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  color: var(--primary);
+  background: var(--visualization-highlight);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.list-linked-list {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 42px 0 8px;
+  list-style: none;
+}
+
+.list-node-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 10px;
+}
+
+.list-node-item:last-child {
+  padding-right: 0;
+}
+
+.list-node-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(54px, auto) auto;
+  flex: 0 0 144px;
+  width: 144px;
+  min-height: 116px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.list-node-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 7px 7px 0 0;
+  color: var(--ink-muted);
+  background: var(--canvas-soft);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.list-node-data {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+}
+
+.list-node-field-label {
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.list-node-value {
+  display: inline-flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  overflow-wrap: anywhere;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.duplicate-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  min-height: 18px;
+  padding: 1px 4px;
+  border-radius: 999px;
+  color: var(--primary);
+  background: var(--visualization-highlight);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.list-node-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 8px;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0 0 7px 7px;
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+.list-node-next-value {
+  color: var(--primary);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.list-node-head-pointer {
+  position: absolute;
+  inset-block-start: -32px;
+  inset-inline-start: 50%;
+  padding: 2px 6px;
+  border-radius: 999px;
+  color: var(--primary);
+  background: var(--visualization-highlight);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.list-node-card.is-head,
+.list-node-card.is-source {
+  border-color: var(--primary);
+}
+
+.list-node-card.is-source {
+  border-style: dashed;
+}
+
+.list-node-card.is-target {
+  border-color: var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.list-node-card.is-preview {
+  outline-style: dashed;
+}
+
+.list-node-card.focus-data .list-node-data,
+.list-node-card.focus-next .list-node-next {
+  background: var(--visualization-highlight);
+}
+
+.list-operation-slot .list-node-card {
+  border-style: dashed;
+}
+
+.list-node-arrow {
+  flex: 0 0 auto;
+  color: var(--primary);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.list-null-terminal {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  color: var(--ink-muted);
+  background: var(--surface);
+  font-size: 12px;
+}
+
+.list-null-terminal.is-target,
+.list-empty-reference.is-target {
+  border-color: var(--primary);
+  color: var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.list-null-terminal.is-preview,
+.list-empty-reference.is-preview {
+  outline-style: dashed;
+}
+
+.list-empty-node {
+  display: flex;
+  min-height: 116px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--ink-muted);
+}
+
+.list-empty-reference {
+  padding: 5px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--primary);
+  background: var(--visualization-highlight);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.list-empty-text {
+  margin-left: 8px;
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .list-linked-visualization .visualization-inspector {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .list-node-card {
+    flex-basis: 132px;
+    width: 132px;
+  }
+
+  .list-node-item {
+    gap: 8px;
+    padding-right: 8px;
+  }
+
+  .list-node-data {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+
+  .list-node-value {
+    font-size: 16px;
+  }
+
+  .list-linked-visualization .visualization-inspector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+  .list-node-card,
+  .list-node-data,
+  .list-node-next {
+    transition: background-color .18s ease, border-color .18s ease, outline-color .18s ease;
+  }
+}

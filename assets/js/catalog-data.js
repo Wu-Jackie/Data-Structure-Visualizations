@@ -11,7 +11,7 @@ window.DSV = {
         { name: "队列（数组实现）", href: "./QueueArray.html" },
         { name: "队列（链表实现）", href: "./QueueLL.html" },
         { name: "列表（数组实现）", href: "./ListArray.html" },
-        { name: "列表（链表实现）", href: "./index.html#list-linked" }
+        { name: "列表（链表实现）", href: "./ListLL.html" }
       ]
     },
     {
