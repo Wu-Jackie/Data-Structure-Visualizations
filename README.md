@@ -41,6 +41,7 @@ python -m http.server 8080
 | [递归阶乘](./RecFact.html) | 计算 0～20 的阶乘、重置 | 活动记录、调用栈、返回值传递 |
 | [递归反转字符串](./RecReverse.html) | 反转 1～10 个 Unicode 字符、重置 | 字符串拆分、活动记录、回溯拼接 |
 | [N 皇后问题](./RecQueens.html) | 搜索 1～8 皇后的第一组解、重置 | 逐列尝试、冲突检测、递归回溯 |
+| [二分查找与线性查找](./Binary%26LinearSearch.html) | 自定义有序数组、线性查找、二分查找、重置 | 索引比较、low/mid/high、搜索区间 |
 
 数组栈、数组队列和数组列表的容量均可设置为 1～30。修改容量会清空当前数据和操作历史。
 
@@ -89,6 +90,7 @@ python -m http.server 8080
 ├── RecFact.html                  # 递归阶乘
 ├── RecReverse.html               # 递归反转字符串
 ├── RecQueens.html                # N 皇后问题
+├── Binary&LinearSearch.html      # 二分查找与线性查找
 └── assets/
     ├── css/                      # 共享样式与各算法样式
     ├── js/
@@ -107,7 +109,8 @@ python -m http.server 8080
 - [x] 递归阶乘
 - [x] 递归反转字符串
 - [x] N 皇后问题
-- [ ] 查找和排序算法
+- [x] 二分查找与线性查找
+- [ ] 排序算法
 - [ ] 树、堆、图和动态规划可视化
 - [ ] 持续改进移动端体验与可访问性
 

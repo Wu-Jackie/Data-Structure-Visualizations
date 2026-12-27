@@ -27,7 +27,7 @@ window.DSV = {
       id: "indexing",
       title: "索引与查找",
       algorithms: [
-        { name: "二分查找与线性查找", href: "./index.html#search" },
+        { name: "二分查找与线性查找", href: "./Binary%26LinearSearch.html" },
         { name: "二叉搜索树", href: "./index.html#bst" },
         { name: "AVL 树", href: "./index.html#avl" },
         { name: "红黑树", href: "./index.html#red-black-tree" },

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="使用自定义有序整数数组，逐步比较线性查找与二分查找的索引、比较次数和搜索区间。">
+  <meta name="theme-color" content="#213183">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") || "light dark";
+    } catch { }
+  </script>
+  <link rel="icon" type="image/png" href="./assets/images/Logo.png">
+  <title>二分查找与线性查找 | 数据结构算法可视化</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <link rel="stylesheet" href="./assets/css/template.css">
+  <link rel="stylesheet" href="./assets/css/visualization.css">
+  <link rel="stylesheet" href="./assets/css/binary-linear-search.css">
+  <script defer src="./assets/js/catalog-data.js"></script>
+  <script defer src="./assets/js/components.js"></script>
+  <script defer src="./assets/js/template.js"></script>
+  <script defer src="./assets/js/animation-controller.js"></script>
+  <script defer src="./assets/js/binary-linear-search.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#algorithm-content">跳转到算法内容</a>
+  <dsv-header></dsv-header>
+
+  <main id="algorithm-content" class="algorithm-main container" tabindex="-1">
+    <header class="algorithm-header">
+      <h1>二分查找与线性查找</h1>
+      <p class="algorithm-description">在同一个自定义有序数组中比较两种查找策略：线性查找逐个前进并在有序条件下提前停止，二分查找通过中间元素不断缩小搜索区间。</p>
+    </header>
+
+    <section class="algorithm-workspace visualization-demo" aria-label="二分查找与线性查找可视化工作区">
+      <section class="visualization-panel visualization-algorithm-controls" aria-labelledby="search-controls-title">
+        <div class="visualization-panel-heading">
+          <div>
+            <h2 id="search-controls-title">算法操作</h2>
+          </div>
+        </div>
+
+        <search class="search-config">
+          <form id="search-form" class="search-config-form" action="./Binary%26LinearSearch.html" method="get"
+            aria-labelledby="search-controls-title">
+            <div class="search-config-fields">
+              <div class="visualization-field">
+                <label for="array-values">有序数组元素</label>
+                <input id="array-values" name="values" type="text" value="1, 3, 5, 7, 9, 11, 13, 15"
+                  maxlength="300" required autocomplete="off" autocapitalize="off" autocorrect="off"
+                  spellcheck="false" enterkeyhint="done" aria-invalid="false" aria-describedby="search-input-help">
+              </div>
+              <div class="visualization-field">
+                <label for="search-target">查找目标</label>
+                <input id="search-target" name="target" type="number" min="-999999" max="999999" step="1"
+                  value="7" inputmode="numeric" required aria-invalid="false" aria-describedby="search-input-help">
+              </div>
+            </div>
+
+            <div class="visualization-operation-buttons search-action-buttons" role="group" aria-label="查找操作">
+              <button id="apply-array-button" class="visualization-button" type="button">应用数组</button>
+              <button id="linear-search-button" class="button button-primary" type="submit">线性查找</button>
+              <button id="binary-search-button" class="button button-primary" type="button">二分查找</button>
+              <button id="reset-button" class="visualization-button" type="button" disabled>重置查找</button>
+            </div>
+          </form>
+        </search>
+        <p id="search-input-help" class="visualization-hint">输入 1～30 个 −999999～999999 的整数，用逗号或空格分隔，并按非递减顺序排列，支持负数与重复值。修改数组后先点击“应用数组”。线性查找返回首个目标位置；二分查找遇到重复值时返回首先命中的位置。</p>
+        <p id="operation-result" class="visualization-result" role="status" aria-live="polite" aria-atomic="true">
+          已载入默认有序数组，可直接查找，也可输入自定义元素后应用。</p>
+      </section>
+
+      <section id="visualization-panel" class="visualization-panel search-visualization"
+        aria-labelledby="visualization-title">
+        <div class="visualization-panel-heading">
+          <div>
+            <span class="visualization-section-label">VISUALIZATION</span>
+            <h2 id="visualization-title">数组比较与搜索区间</h2>
+          </div>
+          <output id="animation-step" class="visualization-step-count">等待操作</output>
+        </div>
+
+        <div class="visualization-content-layout">
+          <div id="search-viewport" class="visualization-viewport search-viewport">
+            <div class="search-stage">
+              <section class="search-array-panel" aria-labelledby="search-array-title">
+                <h3 id="search-array-title">有序数组（下标从 0 开始）</h3>
+                <ol id="search-array" class="search-array" start="0" role="list" aria-label="有序数组元素、比较位置和查找指针"></ol>
+                <ul class="search-legend" aria-label="数组图例">
+                  <li><span class="search-swatch is-current" aria-hidden="true"></span>当前比较</li>
+                  <li><span class="search-swatch is-visited" aria-hidden="true"></span>已扫描 / 已排除</li>
+                  <li><span class="search-swatch is-found" aria-hidden="true"></span>找到目标</li>
+                  <li><span class="search-swatch is-stop" aria-hidden="true"></span>提前停止</li>
+                </ul>
+              </section>
+
+              <section class="search-code-panel" aria-labelledby="search-code-title">
+                <div class="search-code-heading">
+                  <h3 id="search-code-title">算法伪代码</h3>
+                  <output id="active-algorithm">未执行查找</output>
+                </div>
+                <ol id="linear-code" class="search-code" start="1" aria-label="有序线性查找伪代码">
+                  <li data-line="1"><code>linearSearch(array, target):</code></li>
+                  <li data-line="2" class="is-level-1"><code>index = 0</code></li>
+                  <li data-line="3" class="is-level-1"><code>while index &lt; array.length and array[index] &lt; target:</code></li>
+                  <li data-line="4" class="is-level-2"><code>index = index + 1</code></li>
+                  <li data-line="5" class="is-level-1"><code>if index == array.length or array[index] != target:</code></li>
+                  <li data-line="6" class="is-level-2"><code>return -1</code></li>
+                  <li data-line="7" class="is-level-1"><code>return index</code></li>
+                </ol>
+                <ol id="binary-code" class="search-code" start="1" aria-label="二分查找伪代码" hidden>
+                  <li data-line="1"><code>binarySearch(array, target):</code></li>
+                  <li data-line="2" class="is-level-1"><code>low = 0</code></li>
+                  <li data-line="3" class="is-level-1"><code>high = array.length - 1</code></li>
+                  <li data-line="4" class="is-level-1"><code>while low &lt;= high:</code></li>
+                  <li data-line="5" class="is-level-2"><code>mid = floor((low + high) / 2)</code></li>
+                  <li data-line="6" class="is-level-2"><code>if array[mid] == target:</code></li>
+                  <li data-line="7" class="is-level-3"><code>return mid</code></li>
+                  <li data-line="8" class="is-level-2"><code>else if array[mid] &lt; target:</code></li>
+                  <li data-line="9" class="is-level-3"><code>low = mid + 1</code></li>
+                  <li data-line="10" class="is-level-2"><code>else:</code></li>
+                  <li data-line="11" class="is-level-3"><code>high = mid - 1</code></li>
+                  <li data-line="12" class="is-level-1"><code>return -1</code></li>
+                </ol>
+              </section>
+            </div>
+          </div>
+
+          <aside class="visualization-inspector" aria-label="查找状态">
+            <div class="visualization-metric">
+              <span>查找目标</span>
+              <output id="target-value">7</output>
+            </div>
+            <div class="visualization-metric">
+              <span>元素比较</span>
+              <output id="comparison-count">0</output>
+            </div>
+            <div class="visualization-metric" data-search-algorithm="linear">
+              <span>线性 index</span>
+              <output id="index-value">—</output>
+            </div>
+            <div class="visualization-metric" data-search-algorithm="binary">
+              <span>二分 low</span>
+              <output id="low-value">—</output>
+            </div>
+            <div class="visualization-metric" data-search-algorithm="binary">
+              <span>二分 mid</span>
+              <output id="mid-value">—</output>
+            </div>
+            <div class="visualization-metric" data-search-algorithm="binary">
+              <span>二分 high</span>
+              <output id="high-value">—</output>
+            </div>
+            <div class="visualization-metric">
+              <span>查找结果</span>
+              <output id="result-value">—</output>
+            </div>
+            <div class="visualization-current">
+              <span>当前步骤</span>
+              <p id="step-description" role="status" aria-live="polite" aria-atomic="true">等待执行查找操作。</p>
+            </div>
+          </aside>
+        </div>
+        <div class="visualization-progress-row">
+          <progress id="animation-progress" max="1" value="0" aria-label="当前动画进度"></progress>
+          <span>动画进度</span>
+        </div>
+      </section>
+
+      <dsv-animation-controls></dsv-animation-controls>
+      <noscript>
+        <p class="visualization-result">请启用 JavaScript，以使用自定义数组、查找可视化和动画控制。</p>
+      </noscript>
+    </section>
+  </main>
+
+  <dsv-tools></dsv-tools>
+  <dsv-footer></dsv-footer>
+</body>
+
+</html>
