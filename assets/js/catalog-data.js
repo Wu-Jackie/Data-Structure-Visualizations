@@ -33,7 +33,7 @@ window.DSV = {
         { name: "红黑树", href: "./RedBlack.html" },
         { name: "伸展树", href: "./SplayTree.html" },
         { name: "开散列表", href: "./OpenHash.html" },
-        { name: "闭散列表（开放地址法）", href: "./index.html#closed-hash-open-addressing" },
+        { name: "闭散列表（开放地址法）", href: "./ClosedHash.html" },
         { name: "闭散列表（分桶）", href: "./index.html#closed-hash-buckets" },
         { name: "Trie", href: "./index.html#trie" },
         { name: "基数树", href: "./index.html#radix-tree" },
