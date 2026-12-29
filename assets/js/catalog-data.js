@@ -30,7 +30,7 @@ window.DSV = {
         { name: "二分查找与线性查找", href: "./Binary%26LinearSearch.html" },
         { name: "二叉搜索树", href: "./BST.html" },
         { name: "AVL 树", href: "./AVLtree.html" },
-        { name: "红黑树", href: "./index.html#red-black-tree" },
+        { name: "红黑树", href: "./RedBlack.html" },
         { name: "伸展树", href: "./index.html#splay-tree" },
         { name: "开散列表", href: "./index.html#open-hash" },
         { name: "闭散列表（开放地址法）", href: "./index.html#closed-hash-open-addressing" },

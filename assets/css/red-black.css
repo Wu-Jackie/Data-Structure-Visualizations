@@ -1,0 +1,421 @@
+.algorithm-workspace.visualization-demo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.visualization-demo > .visualization-panel,
+.rb-visualization .visualization-content-layout > div {
+  min-width: 0;
+}
+
+.rb-visualization {
+  --rb-current: light-dark(#175cd3, #84adff);
+  --rb-current-bg: light-dark(#eff4ff, #1e3157);
+  --rb-found: light-dark(#087443, #75d5a4);
+  --rb-found-bg: light-dark(#ecfdf3, #173c31);
+  --rb-new: light-dark(#6941c6, #c7a5ff);
+  --rb-predecessor: light-dark(#b54708, #ffc069);
+  --rb-fixup: light-dark(#b54708, #ffc069);
+  --rb-fixup-bg: light-dark(#fff4e5, #49351b);
+  --rb-red: light-dark(#b42318, #d92d20);
+  --rb-red-stroke: light-dark(#7a271a, #f97066);
+  --rb-black: light-dark(#1d2939, #475467);
+  --rb-black-stroke: light-dark(#101828, #d0d5dd);
+  --tree-current-color: var(--rb-current);
+  --tree-new-color: var(--rb-new);
+}
+
+.visualization-command-row .visualization-command-form > label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rb-viewport {
+  display: block;
+  height: auto;
+  min-height: 0;
+  padding: 20px;
+  overflow: visible;
+}
+
+.rb-svg {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.rb-node.is-red {
+  --rb-node-fill: var(--rb-red);
+  --rb-node-stroke: var(--rb-red-stroke);
+}
+
+.rb-node.is-black {
+  --rb-node-fill: var(--rb-black);
+  --rb-node-stroke: var(--rb-black-stroke);
+}
+
+.rb-node-circle {
+  fill: var(--rb-node-fill);
+  stroke: var(--rb-node-stroke);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.rb-node-value,
+.rb-node-meta {
+  fill: #fff;
+  font-family: var(--font-mono);
+  text-anchor: middle;
+}
+
+@supports (fill: contrast-color(red)) {
+  .rb-node-value,
+  .rb-node-meta {
+    fill: contrast-color(var(--rb-node-fill));
+  }
+}
+
+.rb-node-value {
+  font-size: 16px;
+  font-weight: 700;
+  dominant-baseline: central;
+}
+
+.rb-node-meta {
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.rb-node-id,
+.rb-root-label,
+.rb-node-state {
+  font-family: var(--font-mono);
+  text-anchor: middle;
+}
+
+.rb-node-id {
+  fill: var(--ink-muted);
+  font-size: 11px;
+}
+
+.rb-root-label {
+  fill: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rb-node-state {
+  fill: var(--ink-secondary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rb-node.is-path .rb-node-circle {
+  stroke: var(--rb-current);
+}
+
+.rb-node.is-current .rb-node-circle {
+  stroke: var(--rb-current);
+  stroke-width: 4;
+}
+
+.rb-node.is-current .rb-node-state {
+  fill: var(--rb-current);
+}
+
+.rb-node.is-new .rb-node-circle {
+  stroke: var(--rb-new);
+  stroke-dasharray: 5 3;
+  stroke-width: 3;
+}
+
+.rb-node.is-new .rb-node-state {
+  fill: var(--rb-new);
+}
+
+.rb-node.is-pending .rb-node-circle {
+  stroke-dasharray: 3 3;
+}
+
+.rb-node.is-found .rb-node-circle {
+  stroke: var(--rb-found);
+  stroke-width: 4;
+}
+
+.rb-node.is-found .rb-node-state {
+  fill: var(--rb-found);
+}
+
+.rb-node.is-predecessor .rb-node-circle {
+  stroke: var(--rb-predecessor);
+  stroke-dasharray: 5 3;
+  stroke-width: 3;
+}
+
+.rb-node.is-predecessor .rb-node-state {
+  fill: var(--rb-predecessor);
+}
+
+.rb-node.is-replacement .rb-node-circle,
+.rb-node.is-rotation .rb-node-circle,
+.rb-node.is-fixup .rb-node-circle {
+  stroke: var(--rb-fixup);
+  stroke-width: 3;
+}
+
+.rb-node.is-recolor .rb-node-circle {
+  stroke: var(--rb-new);
+  stroke-width: 4;
+}
+
+.rb-node.is-replacement .rb-node-state,
+.rb-node.is-rotation .rb-node-state,
+.rb-node.is-fixup .rb-node-state {
+  fill: var(--rb-fixup);
+}
+
+.rb-node.is-recolor .rb-node-state {
+  fill: var(--rb-new);
+}
+
+.rb-empty-label {
+  fill: var(--ink-muted);
+  font-size: 15px;
+  text-anchor: middle;
+}
+
+.rb-inspector .visualization-metric output {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.rb-inspector .rb-result-metric output {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.rb-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  color: var(--ink-muted);
+  font-size: 12px;
+  list-style: none;
+}
+
+.rb-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rb-swatch {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--ink-muted);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.rb-swatch.is-red {
+  border-color: var(--rb-red-stroke);
+  background: var(--rb-red);
+}
+
+.rb-swatch.is-black {
+  border-color: var(--rb-black-stroke);
+  background: var(--rb-black);
+}
+
+.rb-swatch.is-current {
+  border: 3px solid var(--rb-current);
+  background: var(--rb-current-bg);
+}
+
+.rb-swatch.is-new {
+  border: 2px dashed var(--rb-new);
+}
+
+.rb-swatch.is-found {
+  border: 3px solid var(--rb-found);
+  background: var(--rb-found-bg);
+}
+
+.rb-swatch.is-predecessor {
+  border: 2px dashed var(--rb-predecessor);
+}
+
+.rb-swatch.is-fixup {
+  border-color: var(--rb-fixup);
+  background: var(--rb-fixup-bg);
+}
+
+.rb-rules-panel,
+.rb-sequence-panel {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--canvas-soft);
+}
+
+.rb-rules-heading,
+.rb-sequence-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rb-rules-heading h3,
+.rb-sequence-heading h3 {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.rb-rules-heading span,
+.rb-sequence-heading span,
+#red-black-sequence-empty {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+#red-black-sequence-empty {
+  margin-top: 10px;
+}
+
+.rb-rules-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rb-rules-list li {
+  padding: 9px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.rb-rules-list strong,
+.rb-rules-list span {
+  display: block;
+}
+
+.rb-rules-list strong {
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.rb-rules-list span {
+  margin-top: 4px;
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.rb-inorder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rb-inorder-item {
+  min-width: 58px;
+  padding: 7px 9px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-align: center;
+}
+
+.rb-inorder-item span {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-muted);
+  font-size: 10px;
+}
+
+.rb-inorder-item.is-output {
+  border-color: var(--rb-found);
+  color: var(--rb-found);
+  background: var(--rb-found-bg);
+}
+
+.rb-inorder-item.is-current {
+  outline: 3px solid var(--rb-current);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .rb-inspector {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .rb-result-metric,
+  .rb-inspector .visualization-current {
+    grid-column: span 2;
+  }
+
+  .rb-rules-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .visualization-command-row .visualization-command-form {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .visualization-command-row .visualization-operation-buttons {
+    width: 100%;
+  }
+
+  .visualization-command-row .visualization-operation-buttons .visualization-button {
+    flex: 1 1 calc(50% - 8px);
+  }
+
+  .rb-viewport {
+    padding: 12px;
+  }
+
+  .rb-inspector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rb-result-metric,
+  .rb-inspector .visualization-current {
+    grid-column: 1 / -1;
+  }
+
+  .rb-sequence-heading,
+  .rb-rules-heading {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rb-node-circle,
+  .rb-edge,
+  .rb-inorder-item {
+    transition: fill .18s ease, stroke .18s ease, background-color .18s ease, border-color .18s ease;
+  }
+}
