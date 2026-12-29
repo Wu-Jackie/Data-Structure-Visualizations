@@ -31,10 +31,12 @@
 
 .splay-viewport {
   display: block;
-  height: auto;
+  width: min(100%, var(--visualization-canvas-width));
+  height: var(--visualization-canvas-height);
   min-height: 0;
   padding: 20px;
-  overflow: visible;
+  overflow: auto;
+  overscroll-behavior: contain;
 }
 
 .splay-svg {
@@ -42,7 +44,8 @@
   width: 100%;
   min-width: 0;
   max-width: 100%;
-  height: auto;
+  height: 100%;
+  max-height: 100%;
   margin-inline: auto;
   overflow: visible;
 }

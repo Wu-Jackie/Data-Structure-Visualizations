@@ -1,0 +1,545 @@
+.open-hash-visualization .visualization-content-layout > div {
+  min-width: 0;
+}
+
+.open-hash-visualization {
+  --hash-current: light-dark(#175cd3, #84adff);
+  --hash-current-bg: light-dark(#eff4ff, #1e3157);
+  --hash-found: light-dark(#087443, #75d5a4);
+  --hash-found-bg: light-dark(#ecfdf3, #173c31);
+  --hash-new: light-dark(#6941c6, #c7a5ff);
+  --hash-new-bg: light-dark(#f4f0ff, #312647);
+  --hash-removed: light-dark(#b54708, #ffc069);
+  --hash-removed-bg: light-dark(#fff4e5, #49351b);
+}
+
+.open-hash-controls-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  gap: 16px;
+}
+
+.open-hash-config-form,
+.open-hash-operation-form {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: var(--canvas-soft);
+}
+
+.open-hash-form-heading {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.open-hash-form-kicker {
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.open-hash-form-heading h3 {
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.open-hash-form-heading p {
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.open-hash-config-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.open-hash-config-fields .visualization-field,
+.open-hash-operation-form .visualization-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.open-hash-config-form label,
+.open-hash-operation-form label {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.open-hash-config-form input,
+.open-hash-config-form select,
+.open-hash-operation-form input {
+  width: 100%;
+  min-height: 44px;
+  font: inherit;
+  font-size: 16px;
+}
+
+.open-hash-label-note {
+  margin-left: 6px;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.open-hash-field-hint {
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.open-hash-config-button {
+  width: 100%;
+  min-height: 42px;
+  margin-top: auto;
+}
+
+.open-hash-operation-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: auto;
+}
+
+.open-hash-operation-buttons .button,
+.open-hash-operation-buttons .visualization-button {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding-inline: 8px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.open-hash-input-help {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 8px 8px 0;
+  background: var(--canvas-soft);
+  line-height: 1.7;
+}
+
+.open-hash-viewport {
+  display: block;
+  width: min(100%, var(--visualization-canvas-width));
+  height: var(--visualization-canvas-height);
+  min-height: 0;
+  max-height: none;
+  padding: 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.open-hash-stage {
+  width: max-content;
+  min-width: 100%;
+}
+
+.open-hash-operation-slot {
+  display: flex;
+  min-height: 102px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.open-hash-operation-label {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.open-hash-operation-hint {
+  padding: 8px 12px;
+  border: 1px dashed var(--hairline);
+  border-radius: 8px;
+  color: var(--ink-faint);
+  font-size: 12px;
+}
+
+.open-hash-buckets {
+  display: grid;
+  width: max-content;
+  min-width: 100%;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.open-hash-bucket-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  min-height: 88px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--canvas-soft);
+}
+
+.open-hash-bucket-row.is-target {
+  border-color: var(--hash-current);
+  outline: 2px solid var(--hash-current);
+  outline-offset: 2px;
+}
+
+.open-hash-bucket-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px;
+  border-right: 1px solid var(--hairline);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.open-hash-bucket-label span {
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.open-hash-bucket-row.is-target .open-hash-bucket-label {
+  color: var(--hash-current);
+}
+
+.open-hash-chain {
+  display: flex;
+  width: max-content;
+  min-width: 100%;
+  min-height: 86px;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 14px;
+  list-style: none;
+}
+
+.open-hash-node-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.open-hash-node-card {
+  display: grid;
+  grid-template-rows: auto minmax(34px, auto) auto;
+  flex: 0 0 136px;
+  width: 136px;
+  min-height: 70px;
+  border: 1px solid var(--hairline);
+  border-radius: 7px;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.open-hash-node-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 7px;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 6px 6px 0 0;
+  color: var(--ink-muted);
+  background: var(--canvas-soft);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.open-hash-node-data {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 7px;
+}
+
+.open-hash-field-label {
+  color: var(--ink-muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.open-hash-node-value {
+  display: inline-flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  overflow-wrap: anywhere;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.open-hash-duplicate-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  min-height: 18px;
+  padding: 1px 4px;
+  border-radius: 999px;
+  color: var(--primary);
+  background: var(--visualization-highlight);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.open-hash-node-next {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 7px;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0 0 6px 6px;
+  color: var(--ink-muted);
+  font-size: 10px;
+}
+
+.open-hash-next-value {
+  color: var(--primary);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.open-hash-node-card.is-head {
+  border-color: var(--primary);
+}
+
+.open-hash-node-card.is-current {
+  border-color: var(--hash-current);
+  outline: 2px solid var(--hash-current);
+  outline-offset: 3px;
+}
+
+.open-hash-node-card.is-new {
+  border-color: var(--hash-new);
+  background: var(--hash-new-bg);
+  outline: 2px dashed var(--hash-new);
+  outline-offset: 3px;
+}
+
+.open-hash-node-card.is-found {
+  border-color: var(--hash-found);
+  background: var(--hash-found-bg);
+  outline: 2px solid var(--hash-found);
+  outline-offset: 3px;
+}
+
+.open-hash-node-card.is-previous {
+  border-style: dashed;
+  border-color: var(--primary);
+}
+
+.open-hash-node-card.is-removed {
+  border-color: var(--hash-removed);
+  background: var(--hash-removed-bg);
+  outline: 2px dashed var(--hash-removed);
+  outline-offset: 3px;
+}
+
+.open-hash-node-card.focus-key .open-hash-node-data {
+  background: var(--hash-current-bg);
+}
+
+.open-hash-node-card.focus-next .open-hash-node-next {
+  background: var(--hash-current-bg);
+}
+
+.open-hash-operation-slot .open-hash-node-card {
+  border-style: dashed;
+}
+
+.open-hash-arrow {
+  flex: 0 0 auto;
+  color: var(--primary);
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.open-hash-null-terminal {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  color: var(--ink-muted);
+  background: var(--surface);
+  font-size: 11px;
+}
+
+.open-hash-null-terminal.is-target {
+  border-color: var(--hash-current);
+  color: var(--hash-current);
+  outline: 2px solid var(--hash-current);
+  outline-offset: 2px;
+}
+
+.open-hash-inspector .visualization-metric output {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.open-hash-inspector .open-hash-result-metric output,
+.open-hash-inspector #hash-value {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.open-hash-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  color: var(--ink-muted);
+  font-size: 12px;
+  list-style: none;
+}
+
+.open-hash-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.open-hash-swatch {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--ink-muted);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.open-hash-swatch.is-current {
+  border-color: var(--hash-current);
+  background: var(--hash-current-bg);
+}
+
+.open-hash-swatch.is-new {
+  border-style: dashed;
+  border-color: var(--hash-new);
+  background: var(--hash-new-bg);
+}
+
+.open-hash-swatch.is-found {
+  border-color: var(--hash-found);
+  background: var(--hash-found-bg);
+}
+
+.open-hash-swatch.is-previous {
+  border-style: dashed;
+  border-color: var(--primary);
+}
+
+.open-hash-swatch.is-removed {
+  border-style: dashed;
+  border-color: var(--hash-removed);
+  background: var(--hash-removed-bg);
+}
+
+@media (max-width: 900px) {
+  .open-hash-controls-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .open-hash-inspector {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .open-hash-result-metric,
+  .open-hash-inspector .visualization-current {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .open-hash-config-form,
+  .open-hash-operation-form {
+    padding: 16px;
+  }
+
+  .open-hash-operation-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .open-hash-viewport {
+    padding: 12px;
+  }
+
+  .open-hash-bucket-row {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .open-hash-bucket-label {
+    padding: 8px;
+    font-size: 12px;
+  }
+
+  .open-hash-chain {
+    padding-inline: 10px;
+  }
+
+  .open-hash-node-card {
+    flex-basis: 120px;
+    width: 120px;
+  }
+
+  .open-hash-node-value {
+    font-size: 14px;
+  }
+
+  .open-hash-inspector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .open-hash-result-metric,
+  .open-hash-inspector .visualization-current {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (pointer: coarse) {
+  .open-hash-config-form input,
+  .open-hash-config-form select,
+  .open-hash-operation-form input,
+  .open-hash-config-button,
+  .open-hash-operation-buttons .button,
+  .open-hash-operation-buttons .visualization-button {
+    min-height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .open-hash-node-card,
+  .open-hash-node-data,
+  .open-hash-node-next,
+  .open-hash-bucket-row {
+    transition: background-color .18s ease, border-color .18s ease, outline-color .18s ease;
+  }
+}
