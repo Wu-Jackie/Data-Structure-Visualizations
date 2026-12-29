@@ -52,16 +52,6 @@
         <aside class="side-tools" aria-label="页面工具">
           <ul id="side-tools-list" class="side-tools-list side-tools-show-handle border-box" aria-label="页面设置"
             aria-hidden="true" inert>
-            <li class="tools-item tool-font-adjust-plus flex-center">
-              <button class="tool-button" type="button" aria-label="放大页面字体" title="放大字体">
-                <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
-              </button>
-            </li>
-            <li class="tools-item tool-font-adjust-minus flex-center">
-              <button class="tool-button" type="button" aria-label="缩小页面字体" title="缩小字体">
-                <i class="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i>
-              </button>
-            </li>
             <li class="tools-item tool-toggle-theme-mode flex-center">
               <button class="tool-button" type="button" aria-label="切换到深色主题" aria-pressed="false" title="切换主题">
                 <i class="fa-solid fa-moon theme-icon" aria-hidden="true"></i>

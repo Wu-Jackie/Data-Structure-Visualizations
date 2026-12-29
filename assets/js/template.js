@@ -48,19 +48,11 @@ const scrollTopItem = sideTools.querySelector(".tool-scroll-to-top");
 const scrollTopButton = scrollTopItem.querySelector(".scroll-top-button");
 const scrollBottomButton = sideTools.querySelector(".tool-scroll-to-bottom .tool-button");
 const scrollPercent = scrollTopButton.querySelector(".percent");
-const fontPlusButton = sideTools.querySelector(".tool-font-adjust-plus .tool-button");
-const fontMinusButton = sideTools.querySelector(".tool-font-adjust-minus .tool-button");
 const themeButton = sideTools.querySelector(".tool-toggle-theme-mode .tool-button");
 const colorSchemeMeta = document.querySelector("meta[name='color-scheme']");
 const themeColorMeta = document.querySelector("meta[name='theme-color']");
 const systemColorScheme = window.matchMedia("(prefers-color-scheme: dark)");
-const fontScales = [0.875, 1, 1.125, 1.25];
-let fontScaleIndex = fontScales.indexOf(Number(readPreference("reader-font-scale")));
 let scrollFrame = 0;
-
-if (fontScaleIndex < 0) {
-  fontScaleIndex = 1;
-}
 
 function readPreference(key) {
   try {
@@ -107,28 +99,6 @@ document.addEventListener("keydown", (event) => {
     setToolsOpen(false);
     toolsToggle.focus();
   }
-});
-
-function updateFontScale(persist = true) {
-  const scale = fontScales[fontScaleIndex];
-  document.documentElement.style.setProperty("--reader-scale", scale);
-  fontMinusButton.disabled = fontScaleIndex === 0;
-  fontPlusButton.disabled = fontScaleIndex === fontScales.length - 1;
-
-  if (persist) {
-    writePreference("reader-font-scale", String(scale));
-  }
-  requestScrollToolsUpdate();
-}
-
-fontPlusButton.addEventListener("click", () => {
-  fontScaleIndex = Math.min(fontScaleIndex + 1, fontScales.length - 1);
-  updateFontScale();
-});
-
-fontMinusButton.addEventListener("click", () => {
-  fontScaleIndex = Math.max(fontScaleIndex - 1, 0);
-  updateFontScale();
 });
 
 function resolvedColorScheme() {
@@ -206,6 +176,5 @@ scrollBottomButton.addEventListener("click", () => scrollPageTo(document.documen
 window.addEventListener("scroll", requestScrollToolsUpdate, { passive: true });
 window.addEventListener("resize", requestScrollToolsUpdate);
 
-updateFontScale(false);
 applyStoredColorScheme();
 updateScrollTools();
