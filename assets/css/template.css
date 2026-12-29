@@ -148,3 +148,46 @@ dsv-footer {
     padding: 20px;
   }
 }
+
+.dsv-tree-edge {
+  stroke: var(--ink-faint);
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.dsv-tree-edge.is-path {
+  stroke: var(--tree-current-color, var(--primary));
+  stroke-width: 3;
+}
+
+.dsv-tree-edge.is-connecting {
+  stroke: var(--tree-new-color, var(--primary));
+  stroke-width: 3;
+}
+
+.dsv-tree-arrow-default,
+.dsv-tree-arrow-current,
+.dsv-tree-arrow-new,
+.dsv-tree-connecting-arrowhead {
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dsv-tree-arrow-default {
+  stroke: var(--ink-faint);
+}
+
+.dsv-tree-arrow-current {
+  stroke: var(--tree-current-color, var(--primary));
+}
+
+.dsv-tree-arrow-new {
+  stroke: var(--tree-new-color, var(--primary));
+}
+
+.dsv-tree-connecting-arrowhead {
+  stroke-width: 2;
+}

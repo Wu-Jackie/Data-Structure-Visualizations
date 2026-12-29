@@ -30,11 +30,15 @@
   const stepDescription = document.getElementById("step-description");
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  const treeConnection = new window.DSV.TreeConnection({
+    svg,
+    prefix: "bst",
+    nodeSelector: ".bst-node",
+    rootLabelSelector: ".bst-root-label"
+  });
   let nextNodeId = 1;
   let displayedFrame = createEmptyFrame();
   let renderedFrameSignature = "";
-  let connectionFrameRequest = 0;
-  let connectionAnimationToken = 0;
 
   function createEmptyFrame(description = "等待执行插入、删除、查找或中序遍历。") {
     return {
@@ -486,106 +490,14 @@
     sequenceList.replaceChildren(...items);
   }
 
-  function captureCurrentLayout() {
-    const nodes = new Map();
-    const edges = new Map();
-    svg.querySelectorAll(".bst-node").forEach(element => {
-      const match = /translate\(\s*(-?[\d.]+)[\s,]+(-?[\d.]+)\s*\)/.exec(element.getAttribute("transform") || "");
-      if (match) {
-        nodes.set(element.dataset.nodeId, { x: Number(match[1]), y: Number(match[2]) });
-      }
-    });
-    svg.querySelectorAll(".bst-edge").forEach(element => {
-      edges.set(`${element.dataset.parentId}->${element.dataset.childId}`, {
-        x1: Number(element.getAttribute("x1")),
-        y1: Number(element.getAttribute("y1")),
-        x2: Number(element.getAttribute("x2")),
-        y2: Number(element.getAttribute("y2"))
-      });
-    });
-    return { nodes, edges };
-  }
-
-  function animateLayout(nodeMotions, edgeMotions, newConnection, duration) {
-    const token = connectionAnimationToken;
-    for (const motion of nodeMotions) {
-      motion.element.setAttribute("transform", `translate(${motion.from.x} ${motion.from.y})`);
-    }
-    for (const motion of edgeMotions) {
-      for (const attribute of ["x1", "y1", "x2", "y2"]) {
-        motion.element.setAttribute(attribute, motion.from[attribute]);
-      }
-    }
-    if (newConnection !== null) {
-      newConnection.edge.style.opacity = "0";
-      newConnection.arrowhead.style.opacity = "0";
-      newConnection.edge.style.setProperty("--bst-connect-duration", `${Math.max(140, duration * .35)}ms`);
-    }
-
-    function finishLayout() {
-      for (const motion of nodeMotions) {
-        motion.element.setAttribute("transform", `translate(${motion.to.x} ${motion.to.y})`);
-      }
-      for (const motion of edgeMotions) {
-        for (const attribute of ["x1", "y1", "x2", "y2"]) {
-          motion.element.setAttribute(attribute, motion.to[attribute]);
-        }
-      }
-      if (newConnection === null) {
-        return;
-      }
-      newConnection.edge.style.opacity = "1";
-      newConnection.edge.addEventListener("animationend", event => {
-        if (event.animationName === "bst-line-draw" && token === connectionAnimationToken) {
-          newConnection.arrowhead.style.opacity = "1";
-        }
-      }, { once: true });
-      newConnection.edge.classList.add("is-drawing");
-    }
-
-    if (duration === 0) {
-      finishLayout();
-      return;
-    }
-
-    const startedAt = performance.now();
-    function updateLayout(now) {
-      if (token !== connectionAnimationToken) {
-        return;
-      }
-      const progress = Math.min(1, (now - startedAt) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      for (const motion of nodeMotions) {
-        const x = motion.from.x + (motion.to.x - motion.from.x) * eased;
-        const y = motion.from.y + (motion.to.y - motion.from.y) * eased;
-        motion.element.setAttribute("transform", `translate(${x} ${y})`);
-      }
-      for (const motion of edgeMotions) {
-        for (const attribute of ["x1", "y1", "x2", "y2"]) {
-          const value = motion.from[attribute] + (motion.to[attribute] - motion.from[attribute]) * eased;
-          motion.element.setAttribute(attribute, value);
-        }
-      }
-      if (progress < 1) {
-        connectionFrameRequest = requestAnimationFrame(updateLayout);
-      } else {
-        connectionFrameRequest = 0;
-        finishLayout();
-      }
-    }
-    connectionFrameRequest = requestAnimationFrame(updateLayout);
-  }
-
   function renderTree(frame, animationController) {
     const frameSignature = JSON.stringify(frame);
     if (frameSignature === renderedFrameSignature) {
       return;
     }
-    const previousLayout = captureCurrentLayout();
+    const previousLayout = treeConnection.captureLayout();
     renderedFrameSignature = frameSignature;
-    cancelAnimationFrame(connectionFrameRequest);
-    connectionFrameRequest = 0;
-    connectionAnimationToken++;
+    treeConnection.cancelAnimation();
     const { depths, height } = getTreeInfo(frame);
     const inorderIds = getInorderIds(frame);
     const count = inorderIds.length;
@@ -642,25 +554,7 @@
       : `根节点为 ${frame.root}。${nodeDescription}。${pendingDescription}箭头方向为父节点到子节点。当前步骤：${frame.description}`);
     svg.replaceChildren(title, description);
 
-    const defs = createSvgElement("defs");
-    for (const [id, className] of [
-      ["bst-arrow", "bst-arrow-default"],
-      ["bst-arrow-current", "bst-arrow-current"]
-    ]) {
-      const marker = createSvgElement("marker", {
-        id,
-        viewBox: "0 0 10 10",
-        refX: 9,
-        refY: 5,
-        markerWidth: 8,
-        markerHeight: 8,
-        markerUnits: "userSpaceOnUse",
-        orient: "auto"
-      });
-      marker.append(createSvgElement("path", { d: "M 1 1 L 9 5 L 1 9", class: className }));
-      defs.append(marker);
-    }
-    svg.append(defs);
+    svg.append(treeConnection.createMarkers());
 
     if (count === 0) {
       svg.append(createSvgElement("text", {
@@ -669,13 +563,12 @@
         class: "bst-empty-label"
       }, "空树：插入一个整数以创建根节点"));
       renderSequence(frame, inorderIds);
-      return;
+      return 0;
     }
 
     const pathIds = new Set(frame.pathIds);
     const edgeGroup = createSvgElement("g", { "aria-hidden": "true" });
-    let movingEdge = null;
-    let movingArrowhead = null;
+    const connections = [];
     const edgeMotions = [];
     for (const id of inorderIds) {
       const node = frame.nodes[id];
@@ -685,55 +578,28 @@
         }
         const parentPosition = positions.get(id);
         const childPosition = positions.get(childId);
-        const deltaX = childPosition.x - parentPosition.x;
-        const deltaY = childPosition.y - parentPosition.y;
-        const distance = Math.hypot(deltaX, deltaY);
-        const startOffset = NODE_RADIUS + 3;
-        const endOffset = NODE_RADIUS + 7;
+        const previousEdge = previousLayout.edges.get(`${id}->${childId}`);
         const isConnecting = frame.operation === "insert" && childId === frame.newId;
         const isPath = pathIds.has(id) && pathIds.has(childId);
-        const endX = childPosition.x - deltaX / distance * endOffset;
-        const endY = childPosition.y - deltaY / distance * endOffset;
-        const edgeAttributes = {
-          x1: parentPosition.x + deltaX / distance * startOffset,
-          y1: parentPosition.y + deltaY / distance * startOffset,
-          x2: endX,
-          y2: endY,
-          class: `bst-edge${isPath ? " is-path" : ""}${isConnecting ? " is-connecting" : ""}`,
-          "data-parent-id": id,
-          "data-child-id": childId
-        };
-        if (!isConnecting) {
-          edgeAttributes["marker-end"] = `url(#${isPath ? "bst-arrow-current" : "bst-arrow"})`;
-        }
-        const edge = createSvgElement("line", edgeAttributes);
-        const previousEdge = previousLayout.edges.get(`${id}->${childId}`);
-        const edgeDestination = {
-          x1: edgeAttributes.x1,
-          y1: edgeAttributes.y1,
-          x2: edgeAttributes.x2,
-          y2: edgeAttributes.y2
-        };
-        if (!motionPreference.matches && previousEdge
-          && Object.keys(edgeDestination).some(attribute => previousEdge[attribute] !== edgeDestination[attribute])) {
-          edgeMotions.push({ element: edge, from: previousEdge, to: edgeDestination });
+        const { edge, arrowhead, motion } = treeConnection.createEdge({
+          parentId: id,
+          childId,
+          parentPosition,
+          childPosition,
+          nodeRadius: NODE_RADIUS,
+          isConnecting,
+          animateConnection: previousEdge === undefined,
+          isPath,
+          previousEdge,
+          reduceMotion: motionPreference.matches
+        });
+        if (motion !== null) {
+          edgeMotions.push(motion);
         }
         edgeGroup.append(edge);
-        if (isConnecting) {
-          edge.setAttribute("pathLength", "1");
-          edge.dataset.connecting = "true";
-          const angle = Math.atan2(deltaY, deltaX) * 180 / Math.PI;
-          const arrowhead = createSvgElement("path", {
-            d: "M -9 -5 L 0 0 L -9 5",
-            class: "bst-connecting-arrowhead",
-            transform: `translate(${endX} ${endY}) rotate(${angle})`,
-            "data-arrow-for": childId
-          });
+        if (arrowhead !== null) {
           edgeGroup.append(arrowhead);
-          if (childId === movingNewNodeId) {
-            movingEdge = edge;
-            movingArrowhead = arrowhead;
-          }
+          connections.push({ edge, arrowhead });
         }
       }
     }
@@ -807,13 +673,17 @@
       nodeGroup.append(group);
     }
     svg.append(nodeGroup);
-    if (nodeMotions.length > 0 || edgeMotions.length > 0 || movingEdge !== null) {
-      animateLayout(nodeMotions, edgeMotions, movingEdge === null ? null : {
-        edge: movingEdge,
-        arrowhead: movingArrowhead
-      }, nodeMotions.length > 0 || edgeMotions.length > 0 ? layoutDuration : 0);
+    let animationDuration = 0;
+    if (nodeMotions.length > 0 || edgeMotions.length > 0 || connections.length > 0) {
+      animationDuration = treeConnection.animateLayout({
+        nodeMotions,
+        edgeMotions,
+        connections,
+        duration: nodeMotions.length > 0 || edgeMotions.length > 0 ? layoutDuration : 0
+      });
     }
     renderSequence(frame, inorderIds);
+    return animationDuration;
   }
 
   function updateOperationButtons(frame, animationController) {
@@ -830,7 +700,7 @@
 
   function renderBst(frame, animationController) {
     const currentFrame = frame || displayedFrame;
-    renderTree(currentFrame, animationController);
+    const animationDuration = renderTree(currentFrame, animationController);
     rootValue.value = currentFrame.root === null ? "null" : formatNode(currentFrame, currentFrame.root);
     nodeCount.value = String(getTreeInfo(currentFrame).nodes.length);
     treeHeight.value = String(getTreeInfo(currentFrame).height);
@@ -840,6 +710,7 @@
     resultValue.value = currentFrame.result;
     stepDescription.textContent = currentFrame.description;
     updateOperationButtons(currentFrame, animationController);
+    return animationDuration;
   }
 
   function syncInput(frame) {

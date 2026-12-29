@@ -37,6 +37,7 @@ window.DSV.AnimationController = class AnimationController {
     this.future = [];
     this.activeAnimation = null;
     this.playTimer = 0;
+    this.frameAnimationDuration = 0;
     this.speed = this.readNumberPreference("animation-speed", 1, 0.5, 3);
     this.controlsAtTop = this.readPreference("controls-position") === "top";
 
@@ -104,7 +105,10 @@ window.DSV.AnimationController = class AnimationController {
     this.progress.max = isActive ? Math.max(1, this.activeAnimation.frames.length - 1) : 1;
     this.progress.value = isActive ? this.activeAnimation.index : 0;
     this.stepCount.value = isActive ? `${this.activeAnimation.index + 1} / ${this.activeAnimation.frames.length}` : "等待操作";
-    this.onRender(this.currentFrame, this);
+    const animationDuration = this.onRender(this.currentFrame, this);
+    if (Number.isFinite(animationDuration)) {
+      this.frameAnimationDuration = animationDuration;
+    }
   }
 
   scheduleNextFrame() {
@@ -129,7 +133,7 @@ window.DSV.AnimationController = class AnimationController {
       } else {
         this.scheduleNextFrame();
       }
-    }, Math.max(120, 700 / this.speed));
+    }, Math.max(120, 700 / this.speed, this.frameAnimationDuration + 50));
   }
 
   beginCommand({ label, result, frames, before, recordHistory = true }) {

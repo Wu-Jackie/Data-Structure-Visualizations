@@ -16,6 +16,8 @@
   --bst-new-bg: light-dark(#f4f0ff, #312647);
   --bst-predecessor: light-dark(#b54708, #ffc069);
   --bst-predecessor-bg: light-dark(#fffaeb, #49351b);
+  --tree-current-color: var(--bst-current);
+  --tree-new-color: var(--bst-new);
 }
 
 .visualization-command-row .visualization-command-form > label {
@@ -42,45 +44,6 @@
   height: auto;
   margin-inline: auto;
   overflow: visible;
-}
-
-.bst-edge {
-  stroke: var(--ink-faint);
-  stroke-width: 2;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.bst-edge.is-path {
-  stroke: var(--bst-current);
-  stroke-width: 3;
-}
-
-.bst-edge.is-connecting {
-  stroke: var(--bst-new);
-  stroke-width: 3;
-}
-
-.bst-arrow-default,
-.bst-arrow-current,
-.bst-connecting-arrowhead {
-  fill: none;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.bst-arrow-default {
-  stroke: var(--ink-faint);
-}
-
-.bst-arrow-current {
-  stroke: var(--bst-current);
-}
-
-.bst-connecting-arrowhead {
-  stroke: var(--bst-new);
-  stroke-width: 2;
 }
 
 .bst-node-circle {
@@ -188,10 +151,6 @@
   fill: var(--ink-muted);
   font-size: 15px;
   text-anchor: middle;
-}
-
-.bst-canvas-help {
-  margin-top: 8px;
 }
 
 .bst-inspector .visualization-metric output {
@@ -367,15 +326,6 @@
   }
 }
 
-@keyframes bst-line-draw {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .bst-node-circle,
   .bst-edge,
@@ -383,12 +333,4 @@
     transition: fill .18s ease, stroke .18s ease, background-color .18s ease, border-color .18s ease;
   }
 
-  .bst-edge.is-connecting.is-drawing {
-    stroke-dasharray: 1;
-    animation: bst-line-draw var(--bst-connect-duration, .3s) linear both;
-  }
-
-  .bst-connecting-arrowhead {
-    transition: opacity .12s ease-out;
-  }
 }
