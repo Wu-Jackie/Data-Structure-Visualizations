@@ -1,0 +1,334 @@
+.algorithm-workspace.visualization-demo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.visualization-demo > .visualization-panel,
+.radix-visualization .visualization-content-layout > div {
+  min-width: 0;
+}
+
+.radix-visualization {
+  --radix-current: light-dark(#175cd3, #84adff);
+  --radix-current-bg: light-dark(#eff4ff, #1e3157);
+  --radix-found: light-dark(#087443, #75d5a4);
+  --radix-found-bg: light-dark(#ecfdf3, #173c31);
+  --radix-new: light-dark(#6941c6, #c7a5ff);
+  --radix-new-bg: light-dark(#f4f0ff, #312647);
+  --radix-word: light-dark(#087443, #75d5a4);
+  --radix-word-bg: light-dark(#ecfdf3, #173c31);
+  --radix-delete: light-dark(#b54708, #ffc069);
+  --radix-delete-bg: light-dark(#fffaeb, #49351b);
+  --tree-current-color: var(--radix-current);
+  --tree-new-color: var(--radix-new);
+}
+
+.visualization-command-row .visualization-command-form > label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#radix-word {
+  text-transform: uppercase;
+}
+
+.radix-viewport {
+  display: block;
+  height: auto;
+  min-height: 0;
+  padding: 20px;
+  overflow: visible;
+}
+
+.radix-svg {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.radix-node-circle {
+  fill: var(--surface);
+  stroke: var(--ink-muted);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.radix-node-value {
+  fill: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.radix-node-match {
+  fill: var(--radix-current);
+  text-decoration: underline;
+}
+
+.radix-node-id,
+.radix-root-label,
+.radix-node-state,
+.radix-node-terminal {
+  font-family: var(--font-mono);
+  text-anchor: middle;
+}
+
+.radix-node-id {
+  fill: var(--ink-muted);
+  font-size: 11px;
+}
+
+.radix-root-label {
+  fill: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.radix-node-state {
+  fill: var(--ink-secondary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.radix-node-terminal {
+  fill: var(--radix-word);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.radix-node.is-word .radix-node-circle {
+  fill: var(--radix-word-bg);
+  stroke: var(--radix-word);
+}
+
+.radix-node.is-path .radix-node-circle {
+  stroke: var(--radix-current);
+}
+
+.radix-node.is-current .radix-node-circle {
+  fill: var(--radix-current-bg);
+  stroke: var(--radix-current);
+  stroke-width: 4;
+}
+
+.radix-node.is-current .radix-node-state {
+  fill: var(--radix-current);
+}
+
+.radix-node.is-new .radix-node-circle {
+  fill: var(--radix-new-bg);
+  stroke: var(--radix-new);
+  stroke-dasharray: 5 3;
+  stroke-width: 3;
+}
+
+.radix-node.is-new .radix-node-state {
+  fill: var(--radix-new);
+}
+
+.radix-node.is-found .radix-node-circle {
+  fill: var(--radix-found-bg);
+  stroke: var(--radix-found);
+  stroke-width: 4;
+}
+
+.radix-node.is-found .radix-node-state {
+  fill: var(--radix-found);
+}
+
+.radix-node.is-delete .radix-node-circle {
+  fill: var(--radix-delete-bg);
+  stroke: var(--radix-delete);
+  stroke-dasharray: 5 3;
+  stroke-width: 3;
+}
+
+.radix-node.is-delete .radix-node-state {
+  fill: var(--radix-delete);
+}
+
+.radix-empty-label {
+  fill: var(--ink-muted);
+  font-size: 15px;
+  text-anchor: middle;
+}
+
+.radix-inspector .visualization-metric output {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.radix-inspector .radix-result-metric output {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.radix-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  color: var(--ink-muted);
+  font-size: 12px;
+  list-style: none;
+}
+
+.radix-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.radix-swatch {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--ink-muted);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.radix-swatch.is-current {
+  border: 3px solid var(--radix-current);
+  background: var(--radix-current-bg);
+}
+
+.radix-swatch.is-new {
+  border: 2px dashed var(--radix-new);
+  background: var(--radix-new-bg);
+}
+
+.radix-swatch.is-found,
+.radix-swatch.is-word {
+  border: 3px solid var(--radix-found);
+  background: var(--radix-found-bg);
+}
+
+.radix-sequence-panel {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--canvas-soft);
+}
+
+.radix-sequence-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.radix-sequence-heading h3 {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.radix-sequence-heading span,
+#radix-sequence-empty {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+#radix-sequence-empty {
+  margin-top: 10px;
+}
+
+.radix-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.radix-word-item {
+  min-width: 58px;
+  padding: 7px 9px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-align: center;
+}
+
+.radix-word-item span {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-muted);
+  font-size: 10px;
+}
+
+.radix-word-item.is-output {
+  border-color: var(--radix-found);
+  color: var(--radix-found);
+  background: var(--radix-found-bg);
+}
+
+.radix-word-item.is-current {
+  outline: 3px solid var(--radix-current);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .radix-inspector {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .radix-result-metric,
+  .radix-inspector .visualization-current {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .visualization-command-row .visualization-command-form {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .visualization-command-row .visualization-operation-buttons {
+    width: 100%;
+  }
+
+  .visualization-command-row .visualization-operation-buttons .visualization-button {
+    flex: 1 1 calc(50% - 8px);
+  }
+
+  .radix-viewport {
+    padding: 12px;
+  }
+
+  .radix-inspector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .radix-result-metric,
+  .radix-inspector .visualization-current {
+    grid-column: 1 / -1;
+  }
+
+  .radix-sequence-heading {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .radix-node-circle,
+  .radix-edge,
+  .radix-word-item {
+    transition: fill .18s ease, stroke .18s ease, background-color .18s ease, border-color .18s ease;
+  }
+}
