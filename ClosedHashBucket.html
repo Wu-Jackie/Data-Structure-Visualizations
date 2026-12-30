@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="通过分步动画学习闭散列表分桶法，观察主桶内顺序检查、共享溢出区、墓碑删除与复用，以及整数和字符串哈希。">
+  <meta name="theme-color" content="#213183">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("color-scheme") || "light dark";
+    } catch { }
+  </script>
+  <link rel="icon" type="image/png" href="./assets/images/Logo.png">
+  <title>闭散列表（分桶） | 数据结构算法可视化</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <link rel="stylesheet" href="./assets/css/template.css">
+  <link rel="stylesheet" href="./assets/css/visualization.css">
+  <link rel="stylesheet" href="./assets/css/closed-hash-bucket.css">
+  <script defer src="./assets/js/catalog-data.js"></script>
+  <script defer src="./assets/js/components.js"></script>
+  <script defer src="./assets/js/template.js"></script>
+  <script defer src="./assets/js/animation-controller.js"></script>
+  <script defer src="./assets/js/closed-hash-bucket.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#algorithm-content">跳转到算法内容</a>
+  <dsv-header></dsv-header>
+
+  <main id="algorithm-content" class="algorithm-main container" tabindex="-1">
+    <header class="algorithm-header">
+      <h1>闭散列表（分桶）</h1>
+      <p class="algorithm-description">分桶法把每三个连续槽位划为一个主桶。冲突时先使用目标桶内的空槽，主桶已满才进入共享溢出区；删除留下墓碑，保证后续查找路径不中断。</p>
+    </header>
+
+    <section class="algorithm-workspace visualization-demo" aria-label="闭散列表分桶可视化工作区">
+      <section class="visualization-panel visualization-algorithm-controls" aria-labelledby="hash-controls-title">
+        <div class="visualization-panel-heading">
+          <div>
+            <h2 id="hash-controls-title">算法操作</h2>
+          </div>
+        </div>
+
+        <div class="closed-hash-bucket-controls-grid">
+          <form id="closed-hash-bucket-config-form" class="closed-hash-bucket-config-form"
+            action="./ClosedHashBucket.html" method="get" aria-labelledby="closed-hash-bucket-config-title">
+            <div class="closed-hash-bucket-form-heading">
+              <span class="closed-hash-bucket-form-kicker">TABLE SETTINGS</span>
+              <h3 id="closed-hash-bucket-config-title">散列表设置</h3>
+              <p>选择键类型</p>
+            </div>
+            <div class="closed-hash-bucket-config-fields">
+              <div class="visualization-field">
+                <label for="closed-hash-bucket-key-type">键类型</label>
+                <select id="closed-hash-bucket-key-type" name="keyType">
+                  <option value="integer" selected>整数</option>
+                  <option value="string">字符串</option>
+                </select>
+                <span class="closed-hash-bucket-field-hint">决定键的哈希方式</span>
+              </div>
+              <div class="visualization-field">
+                <span class="closed-hash-bucket-config-label">固定分桶结构</span>
+                <div class="closed-hash-bucket-structure">
+                  <strong>11 × 3 + 7</strong>
+                  <span>共 40 槽</span>
+                </div>
+                <span class="closed-hash-bucket-field-hint">11 个主桶及共享溢出区</span>
+              </div>
+            </div>
+            <button id="apply-config-button" class="visualization-button closed-hash-bucket-config-button"
+              type="submit">应用设置</button>
+          </form>
+
+          <form id="closed-hash-bucket-form" class="closed-hash-bucket-operation-form"
+            action="./ClosedHashBucket.html" method="get" aria-labelledby="closed-hash-bucket-operation-title">
+            <div class="closed-hash-bucket-form-heading">
+              <span class="closed-hash-bucket-form-kicker">KEY OPERATIONS</span>
+              <h3 id="closed-hash-bucket-operation-title">键操作</h3>
+              <p>输入键，执行插入、查找或按扫描顺序删除首个匹配。</p>
+            </div>
+            <div class="visualization-field">
+              <label for="closed-hash-bucket-key">节点键 <span class="closed-hash-bucket-label-note">必填</span></label>
+              <input id="closed-hash-bucket-key" name="key" type="text" value="0" required maxlength="32"
+                autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="numeric"
+                enterkeyhint="done" aria-describedby="closed-hash-bucket-key-hint closed-hash-bucket-input-help">
+              <span id="closed-hash-bucket-key-hint" class="closed-hash-bucket-field-hint">整数支持负号，字符串最多 16 个码点。</span>
+            </div>
+            <div class="visualization-operation-buttons closed-hash-bucket-operation-buttons" role="group"
+              aria-label="闭散列表分桶操作">
+              <button id="insert-button" class="button button-primary" type="submit">插入</button>
+              <button id="delete-button" class="visualization-button" type="button" disabled>删除</button>
+              <button id="find-button" class="visualization-button" type="button" disabled>查找</button>
+              <button id="clear-button" class="visualization-button" type="button" disabled>清空</button>
+            </div>
+          </form>
+        </div>
+        <p id="closed-hash-bucket-input-help" class="visualization-hint closed-hash-bucket-input-help">整数范围为 −9999～9999，字符串为 1～16 个 Unicode 码点。主桶共 33 槽，溢出区为槽 33～39，总容量 40；重复键独立占槽。插入遇首个墓碑或空槽立即写入；若目标桶和溢出区均已满，即使其他主桶有空槽也无法插入。查找和删除遇墓碑继续，遇从未使用的空槽停止。负载因子按元素总数 / 40 计算；修改键类型会清空数据和操作历史。</p>
+        <p id="operation-result" class="visualization-result" role="status" aria-live="polite" aria-atomic="true">当前有 11 个空主桶和 7 个溢出槽。输入整数并点击“插入”，从目标桶开始检查。</p>
+      </section>
+
+      <section id="visualization-panel" class="visualization-panel closed-hash-bucket-visualization"
+        aria-labelledby="visualization-title">
+        <div class="visualization-panel-heading">
+          <div>
+            <span class="visualization-section-label">VISUALIZATION</span>
+            <h2 id="visualization-title">主桶、槽位与溢出区</h2>
+          </div>
+          <output id="animation-step" class="visualization-step-count">等待操作</output>
+        </div>
+
+        <div class="visualization-content-layout">
+          <div id="closed-hash-bucket-viewport" class="visualization-viewport closed-hash-bucket-viewport">
+            <div class="closed-hash-bucket-stage">
+              <div id="closed-hash-bucket-operation-slot" class="closed-hash-bucket-operation-slot"></div>
+              <ol id="closed-hash-bucket-groups" class="closed-hash-bucket-groups" role="list"
+                aria-label="闭散列表的主桶与溢出区"></ol>
+            </div>
+          </div>
+
+          <aside class="visualization-inspector closed-hash-bucket-inspector" aria-label="闭散列表分桶状态">
+            <div class="visualization-metric">
+              <span>主桶结构</span>
+              <output id="bucket-structure-value">11 × 3</output>
+            </div>
+            <div class="visualization-metric">
+              <span>元素总数</span>
+              <output id="size-value">0 / 40</output>
+            </div>
+            <div class="visualization-metric">
+              <span>溢出区占用</span>
+              <output id="overflow-count-value">0 / 7</output>
+            </div>
+            <div class="visualization-metric">
+              <span>墓碑数量</span>
+              <output id="tombstone-count-value">0</output>
+            </div>
+            <div class="visualization-metric">
+              <span>负载因子 α</span>
+              <output id="load-factor-value">0.00</output>
+            </div>
+            <div class="visualization-metric">
+              <span>目标桶</span>
+              <output id="home-bucket-value">—</output>
+            </div>
+            <div class="visualization-metric">
+              <span>当前槽位</span>
+              <output id="current-index-value">—</output>
+            </div>
+            <div class="visualization-metric">
+              <span>键比较次数</span>
+              <output id="comparison-count-value">0</output>
+            </div>
+            <div class="visualization-metric closed-hash-bucket-result-metric">
+              <span>操作结果</span>
+              <output id="result-value">—</output>
+            </div>
+            <div class="visualization-current">
+              <span>当前步骤</span>
+              <p id="step-description" role="status" aria-live="polite" aria-atomic="true">等待执行插入、查找、删除或清空操作。</p>
+            </div>
+          </aside>
+        </div>
+
+        <ul class="closed-hash-bucket-legend" aria-label="槽位状态图例">
+          <li><span class="closed-hash-bucket-swatch is-target" aria-hidden="true"></span>目标桶</li>
+          <li><span class="closed-hash-bucket-swatch is-scanned" aria-hidden="true"></span>已检查槽</li>
+          <li><span class="closed-hash-bucket-swatch is-current" aria-hidden="true"></span>当前槽</li>
+          <li><span class="closed-hash-bucket-swatch is-found" aria-hidden="true"></span>查找命中</li>
+          <li><span class="closed-hash-bucket-swatch is-new" aria-hidden="true"></span>新写入</li>
+          <li><span class="closed-hash-bucket-swatch is-deleted" aria-hidden="true"></span>墓碑</li>
+        </ul>
+
+        <div class="visualization-progress-row">
+          <progress id="animation-progress" max="1" value="0" aria-label="当前动画进度"></progress>
+          <span>动画进度</span>
+        </div>
+      </section>
+
+      <dsv-animation-controls></dsv-animation-controls>
+      <noscript>
+        <p class="visualization-result">请启用 JavaScript，以使用闭散列表分桶操作、步骤动画和状态回放。</p>
+      </noscript>
+    </section>
+  </main>
+
+  <dsv-tools></dsv-tools>
+  <dsv-footer></dsv-footer>
+</body>
+
+</html>

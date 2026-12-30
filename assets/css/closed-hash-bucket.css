@@ -1,0 +1,534 @@
+.closed-hash-bucket-visualization .visualization-content-layout > div {
+  min-width: 0;
+}
+
+.closed-hash-bucket-visualization {
+  --hash-current: light-dark(#175cd3, #84adff);
+  --hash-current-bg: light-dark(#eff4ff, #1e3157);
+  --hash-found: light-dark(#087443, #75d5a4);
+  --hash-found-bg: light-dark(#ecfdf3, #173c31);
+  --hash-new: light-dark(#6941c6, #c7a5ff);
+  --hash-new-bg: light-dark(#f4f0ff, #312647);
+  --hash-removed: light-dark(#b54708, #ffc069);
+  --hash-removed-bg: light-dark(#fff4e5, #49351b);
+}
+
+.closed-hash-bucket-controls-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  gap: 16px;
+}
+
+.closed-hash-bucket-config-form,
+.closed-hash-bucket-operation-form {
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: var(--canvas-soft);
+}
+
+.closed-hash-bucket-form-heading {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.closed-hash-bucket-form-kicker {
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.closed-hash-bucket-form-heading h3 {
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.closed-hash-bucket-form-heading p {
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.closed-hash-bucket-config-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.closed-hash-bucket-config-fields .visualization-field,
+.closed-hash-bucket-operation-form .visualization-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.closed-hash-bucket-config-form label,
+.closed-hash-bucket-config-label,
+.closed-hash-bucket-operation-form label {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.closed-hash-bucket-config-form select,
+.closed-hash-bucket-operation-form input {
+  width: 100%;
+  min-height: 44px;
+  font: inherit;
+  font-size: 16px;
+}
+
+.closed-hash-bucket-structure {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.closed-hash-bucket-structure strong {
+  font-family: var(--font-mono);
+  font-size: 15px;
+}
+
+.closed-hash-bucket-structure span {
+  color: var(--ink-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.closed-hash-bucket-label-note {
+  margin-left: 6px;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.closed-hash-bucket-field-hint {
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.closed-hash-bucket-config-button {
+  width: 100%;
+  min-height: 42px;
+  margin-top: auto;
+}
+
+.closed-hash-bucket-operation-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: auto;
+}
+
+.closed-hash-bucket-operation-buttons .button,
+.closed-hash-bucket-operation-buttons .visualization-button {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding-inline: 8px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.closed-hash-bucket-input-help {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--primary);
+  border-radius: 0 8px 8px 0;
+  background: var(--canvas-soft);
+  line-height: 1.7;
+}
+
+.closed-hash-bucket-viewport {
+  display: block;
+  width: min(100%, var(--visualization-canvas-width));
+  height: var(--visualization-canvas-height);
+  min-height: 0;
+  max-height: none;
+  padding: 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.closed-hash-bucket-stage {
+  min-width: 0;
+}
+
+.closed-hash-bucket-operation-slot {
+  display: flex;
+  min-height: 86px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  margin-bottom: 16px;
+  padding: 12px;
+  border: 1px dashed var(--hairline);
+  border-radius: 8px;
+  background: var(--canvas-soft);
+}
+
+.closed-hash-bucket-operation-label {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.closed-hash-bucket-operation-key {
+  max-width: 100%;
+  padding: 5px 9px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.closed-hash-bucket-formula {
+  max-width: 100%;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.closed-hash-bucket-operation-hint {
+  color: var(--ink-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.closed-hash-bucket-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.closed-hash-bucket-group {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--hairline);
+  border-radius: 9px;
+  background: var(--canvas-soft);
+}
+
+.closed-hash-bucket-group.is-target {
+  border-color: var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.closed-hash-bucket-group.is-overflow {
+  border-style: dashed;
+}
+
+.closed-hash-bucket-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.closed-hash-bucket-group-header span:last-child {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.closed-hash-bucket-group.is-target .closed-hash-bucket-group-header {
+  color: var(--primary);
+}
+
+.closed-hash-bucket-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.closed-hash-bucket-group.is-overflow .closed-hash-bucket-slots {
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+}
+
+.closed-hash-bucket-slot {
+  display: grid;
+  grid-template-rows: auto minmax(38px, auto) auto;
+  min-width: 0;
+  min-height: 90px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.closed-hash-bucket-slot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 5px 7px;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 7px 7px 0 0;
+  background: var(--canvas-soft);
+}
+
+.closed-hash-bucket-slot-index {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.closed-hash-bucket-slot-state {
+  color: var(--ink-muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.closed-hash-bucket-slot-key {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 4px;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.closed-hash-bucket-slot-id {
+  padding: 4px 7px;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0 0 7px 7px;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-align: center;
+}
+
+.closed-hash-bucket-slot.is-empty .closed-hash-bucket-slot-key {
+  color: var(--ink-faint);
+  font-weight: 500;
+}
+
+.closed-hash-bucket-slot.is-deleted {
+  border-style: dashed;
+  border-color: var(--hash-removed);
+  background: var(--hash-removed-bg);
+}
+
+.closed-hash-bucket-slot.is-deleted .closed-hash-bucket-slot-key,
+.closed-hash-bucket-slot.is-deleted .closed-hash-bucket-slot-state {
+  color: var(--hash-removed);
+}
+
+.closed-hash-bucket-slot.is-scanned:not(.is-current) {
+  background: var(--hash-current-bg);
+}
+
+.closed-hash-bucket-slot.is-current {
+  border-color: var(--hash-current);
+  outline: 3px solid var(--hash-current);
+  outline-offset: 2px;
+}
+
+.closed-hash-bucket-slot.is-found {
+  border-color: var(--hash-found);
+  background: var(--hash-found-bg);
+  outline: 3px solid var(--hash-found);
+  outline-offset: 2px;
+}
+
+.closed-hash-bucket-slot.is-new {
+  border-color: var(--hash-new);
+  background: var(--hash-new-bg);
+  outline: 2px dashed var(--hash-new);
+  outline-offset: 2px;
+}
+
+.closed-hash-bucket-slot.is-removed {
+  border-color: var(--hash-removed);
+  background: var(--hash-removed-bg);
+  outline: 3px dashed var(--hash-removed);
+  outline-offset: 2px;
+}
+
+.closed-hash-bucket-inspector .visualization-metric output {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.closed-hash-bucket-inspector .closed-hash-bucket-result-metric output {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.closed-hash-bucket-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  color: var(--ink-muted);
+  font-size: 12px;
+  list-style: none;
+}
+
+.closed-hash-bucket-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.closed-hash-bucket-swatch {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--hairline);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.closed-hash-bucket-swatch.is-target {
+  border-color: var(--primary);
+  background: var(--visualization-highlight);
+}
+
+.closed-hash-bucket-swatch.is-scanned,
+.closed-hash-bucket-swatch.is-current {
+  border-color: var(--hash-current);
+  background: var(--hash-current-bg);
+}
+
+.closed-hash-bucket-swatch.is-current {
+  outline: 2px solid var(--hash-current);
+  outline-offset: 1px;
+}
+
+.closed-hash-bucket-swatch.is-found {
+  border-color: var(--hash-found);
+  background: var(--hash-found-bg);
+}
+
+.closed-hash-bucket-swatch.is-new {
+  border-style: dashed;
+  border-color: var(--hash-new);
+  background: var(--hash-new-bg);
+}
+
+.closed-hash-bucket-swatch.is-deleted {
+  border-style: dashed;
+  border-color: var(--hash-removed);
+  background: var(--hash-removed-bg);
+}
+
+@media (max-width: 900px) {
+  .closed-hash-bucket-controls-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .closed-hash-bucket-inspector {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .closed-hash-bucket-result-metric,
+  .closed-hash-bucket-inspector .visualization-current {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .closed-hash-bucket-config-form,
+  .closed-hash-bucket-operation-form {
+    padding: 16px;
+  }
+
+  .closed-hash-bucket-operation-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .closed-hash-bucket-viewport {
+    padding: 12px;
+  }
+
+  .closed-hash-bucket-groups {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .closed-hash-bucket-group {
+    padding: 8px;
+  }
+
+  .closed-hash-bucket-slots {
+    gap: 6px;
+  }
+
+  .closed-hash-bucket-slot-key {
+    font-size: 14px;
+  }
+
+  .closed-hash-bucket-inspector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .closed-hash-bucket-result-metric,
+  .closed-hash-bucket-inspector .visualization-current {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (pointer: coarse) {
+  .closed-hash-bucket-config-form select,
+  .closed-hash-bucket-operation-form input,
+  .closed-hash-bucket-config-button,
+  .closed-hash-bucket-operation-buttons .button,
+  .closed-hash-bucket-operation-buttons .visualization-button {
+    min-height: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .closed-hash-bucket-slot,
+  .closed-hash-bucket-slot-header,
+  .closed-hash-bucket-group {
+    transition: background-color .18s ease, border-color .18s ease, outline-color .18s ease;
+  }
+}
