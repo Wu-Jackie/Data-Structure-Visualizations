@@ -1,0 +1,329 @@
+.algorithm-workspace.visualization-demo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.visualization-demo > .visualization-panel,
+.trie-visualization .visualization-content-layout > div {
+  min-width: 0;
+}
+
+.trie-visualization {
+  --trie-current: light-dark(#175cd3, #84adff);
+  --trie-current-bg: light-dark(#eff4ff, #1e3157);
+  --trie-found: light-dark(#087443, #75d5a4);
+  --trie-found-bg: light-dark(#ecfdf3, #173c31);
+  --trie-new: light-dark(#6941c6, #c7a5ff);
+  --trie-new-bg: light-dark(#f4f0ff, #312647);
+  --trie-word: light-dark(#087443, #75d5a4);
+  --trie-word-bg: light-dark(#ecfdf3, #173c31);
+  --trie-delete: light-dark(#b54708, #ffc069);
+  --trie-delete-bg: light-dark(#fffaeb, #49351b);
+  --tree-current-color: var(--trie-current);
+  --tree-new-color: var(--trie-new);
+}
+
+.visualization-command-row .visualization-command-form > label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#trie-word {
+  text-transform: uppercase;
+}
+
+.trie-viewport {
+  display: block;
+  height: auto;
+  min-height: 0;
+  padding: 20px;
+  overflow: visible;
+}
+
+.trie-svg {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  overflow: visible;
+}
+
+.trie-node-circle {
+  fill: var(--surface);
+  stroke: var(--ink-muted);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.trie-node-value {
+  fill: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.trie-node-id,
+.trie-root-label,
+.trie-node-state,
+.trie-node-terminal {
+  font-family: var(--font-mono);
+  text-anchor: middle;
+}
+
+.trie-node-id {
+  fill: var(--ink-muted);
+  font-size: 11px;
+}
+
+.trie-root-label {
+  fill: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.trie-node-state {
+  fill: var(--ink-secondary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.trie-node-terminal {
+  fill: var(--trie-word);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.trie-node.is-word .trie-node-circle {
+  fill: var(--trie-word-bg);
+  stroke: var(--trie-word);
+}
+
+.trie-node.is-path .trie-node-circle {
+  stroke: var(--trie-current);
+}
+
+.trie-node.is-current .trie-node-circle {
+  fill: var(--trie-current-bg);
+  stroke: var(--trie-current);
+  stroke-width: 4;
+}
+
+.trie-node.is-current .trie-node-state {
+  fill: var(--trie-current);
+}
+
+.trie-node.is-new .trie-node-circle {
+  fill: var(--trie-new-bg);
+  stroke: var(--trie-new);
+  stroke-dasharray: 5 3;
+  stroke-width: 3;
+}
+
+.trie-node.is-new .trie-node-state {
+  fill: var(--trie-new);
+}
+
+.trie-node.is-found .trie-node-circle {
+  fill: var(--trie-found-bg);
+  stroke: var(--trie-found);
+  stroke-width: 4;
+}
+
+.trie-node.is-found .trie-node-state {
+  fill: var(--trie-found);
+}
+
+.trie-node.is-delete .trie-node-circle {
+  fill: var(--trie-delete-bg);
+  stroke: var(--trie-delete);
+  stroke-dasharray: 5 3;
+  stroke-width: 3;
+}
+
+.trie-node.is-delete .trie-node-state {
+  fill: var(--trie-delete);
+}
+
+.trie-empty-label {
+  fill: var(--ink-muted);
+  font-size: 15px;
+  text-anchor: middle;
+}
+
+.trie-inspector .visualization-metric output {
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.trie-inspector .trie-result-metric output {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.trie-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 16px 0 0;
+  padding: 0;
+  color: var(--ink-muted);
+  font-size: 12px;
+  list-style: none;
+}
+
+.trie-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trie-swatch {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--ink-muted);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.trie-swatch.is-current {
+  border: 3px solid var(--trie-current);
+  background: var(--trie-current-bg);
+}
+
+.trie-swatch.is-new {
+  border: 2px dashed var(--trie-new);
+  background: var(--trie-new-bg);
+}
+
+.trie-swatch.is-found,
+.trie-swatch.is-word {
+  border: 3px solid var(--trie-found);
+  background: var(--trie-found-bg);
+}
+
+.trie-sequence-panel {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--canvas-soft);
+}
+
+.trie-sequence-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trie-sequence-heading h3 {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.trie-sequence-heading span,
+#trie-sequence-empty {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+#trie-sequence-empty {
+  margin-top: 10px;
+}
+
+.trie-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trie-word-item {
+  min-width: 58px;
+  padding: 7px 9px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-align: center;
+}
+
+.trie-word-item span {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-muted);
+  font-size: 10px;
+}
+
+.trie-word-item.is-output {
+  border-color: var(--trie-found);
+  color: var(--trie-found);
+  background: var(--trie-found-bg);
+}
+
+.trie-word-item.is-current {
+  outline: 3px solid var(--trie-current);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .trie-inspector {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .trie-result-metric,
+  .trie-inspector .visualization-current {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .visualization-command-row .visualization-command-form {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .visualization-command-row .visualization-operation-buttons {
+    width: 100%;
+  }
+
+  .visualization-command-row .visualization-operation-buttons .visualization-button {
+    flex: 1 1 calc(50% - 8px);
+  }
+
+  .trie-viewport {
+    padding: 12px;
+  }
+
+  .trie-inspector {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trie-result-metric,
+  .trie-inspector .visualization-current {
+    grid-column: 1 / -1;
+  }
+
+  .trie-sequence-heading {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trie-node-circle,
+  .trie-edge,
+  .trie-word-item {
+    transition: fill .18s ease, stroke .18s ease, background-color .18s ease, border-color .18s ease;
+  }
+}
