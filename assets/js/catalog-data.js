@@ -37,7 +37,7 @@ window.DSV = {
         { name: "闭散列表（分桶）", href: "./ClosedHashBucket.html" },
         { name: "Trie", href: "./Trie.html" },
         { name: "基数树", href: "./RadixTree.html" },
-        { name: "三叉搜索树", href: "./index.html#tst" },
+        { name: "三叉搜索树", href: "./TST.html" },
         { name: "B 树", href: "./index.html#b-tree" },
         { name: "B+ 树", href: "./index.html#b-plus-tree" }
       ]

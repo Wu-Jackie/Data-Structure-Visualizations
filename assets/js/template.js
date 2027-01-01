@@ -209,7 +209,7 @@
           if (token !== this.animationToken) {
             return;
           }
-          const progress = Math.min(1, (now - wipeStartedAt) / wipeDuration);
+          const progress = Math.max(0, Math.min(1, (now - wipeStartedAt) / wipeDuration));
           for (const wipe of wipes) {
             wipe.wipeRect.setAttribute("width", String(wipe.wipeLength * progress));
           }
@@ -235,7 +235,7 @@
         if (token !== this.animationToken) {
           return;
         }
-        const progress = Math.min(1, (now - startedAt) / duration);
+        const progress = Math.max(0, Math.min(1, (now - startedAt) / duration));
         const eased = 1 - Math.pow(1 - progress, 3);
         for (const motion of nodeMotions) {
           const x = motion.from.x + (motion.to.x - motion.from.x) * eased;
